@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 use _core::graph::{evaluate_payload_json, Edge, EdgeKind, GraphPayload, Node, NodeKind};
-use criterion::{black_box, criterion_group, criterion_main, Criterion};
+use criterion::{criterion_group, criterion_main, Criterion};
+use std::hint::black_box;
 
 fn make_1k_node_5k_edge_payload() -> String {
     let mut nodes = Vec::with_capacity(1000);
