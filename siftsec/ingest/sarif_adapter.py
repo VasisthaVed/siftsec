@@ -15,6 +15,22 @@ _SARIF_LEVEL_MAP: dict[str, Severity] = {
     "none": Severity.INFORMATIONAL,
 }
 
+_DEP_MANIFEST_SUFFIXES: tuple[str, ...] = (
+    "requirements.txt",
+    "requirements-dev.txt",
+    "pyproject.toml",
+    "poetry.lock",
+    "package.json",
+    "package-lock.json",
+    "yarn.lock",
+    "pnpm-lock.yaml",
+    "go.mod",
+    "go.sum",
+    "cargo.lock",
+    "gemfile.lock",
+    "pom.xml",
+)
+
 
 _CWE_RE = re.compile(r"cwe[-_:\s]*(\d+)", re.IGNORECASE)
 
@@ -80,12 +96,14 @@ def _infer_asset_kind(tool_name: str, uri: str) -> AssetKind:
         return "model"
     if "skill" in low_uri or "clawhub" in low_tool:
         return "skill"
-    if any(t in low_tool for t in ("mcp", "mcpiranha", "agent-bom", "agent-audit")):
-        return "mcp_server"
     if "prowler" in low_tool:
         return "cloud_resource"
     if "trivy" in low_tool:
         return "container"
+    if low_uri.endswith(_DEP_MANIFEST_SUFFIXES):
+        return "code"
+    if any(t in low_tool for t in ("mcp", "mcpiranha", "agent-bom", "agent-audit")):
+        return "mcp_server"
     return "code"
 
 
@@ -134,8 +152,6 @@ def ingest_sarif_bytes(
             if not isinstance(result, dict):
                 continue
             rule_id = str(result.get("ruleId") or "UNKNOWN")
-            level = str(result.get("level") or "warning").lower()
-            sev = _SARIF_LEVEL_MAP.get(level, Severity.MEDIUM)
 
             msg_obj = result.get("message")
             message = (
@@ -173,13 +189,30 @@ def ingest_sarif_bytes(
                 rule.get("properties", {}) if isinstance(rule.get("properties"), dict) else {}
             )
 
+            # SARIF allows omitting result.level; fall back to the rule's
+            # defaultConfiguration.level (Semgrep emits levels only there).
+            default_cfg = rule.get("defaultConfiguration")
+            rule_level = (
+                str(default_cfg.get("level")).lower()
+                if isinstance(default_cfg, dict) and default_cfg.get("level")
+                else ""
+            )
+            level = str(result.get("level") or rule_level or "warning").lower()
+            sev = _SARIF_LEVEL_MAP.get(level, Severity.MEDIUM)
+
             evidence: dict[str, str] = {}
             cwe = _extract_cwe(
                 props.get("cwe"),
                 props.get("CWE"),
+                props.get("cwe_ids"),
+                props.get("cwe_id"),
+                props.get("cwes"),
                 props.get("tags"),
                 rule_props.get("cwe"),
                 rule_props.get("CWE"),
+                rule_props.get("cwe_ids"),
+                rule_props.get("cwe_id"),
+                rule_props.get("cwes"),
                 rule_props.get("tags"),
                 rule.get("tags"),
             )

@@ -1,0 +1,5270 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "agent-bom",
+          "version": "0.116.0",
+          "informationUri": "https://github.com/koda-ai-studio/agent-bom",
+          "rules": [
+            {
+              "id": "CVE-2018-1000656",
+              "shortDescription": {
+                "text": "HIGH: CVE-2018-1000656 in flask@0.12.2"
+              },
+              "fullDescription": {
+                "text": "Flask is vulnerable to Denial of Service via incorrect encoding of JSON data"
+              },
+              "helpUri": "https://osv.dev/vulnerability/CVE-2018-1000656",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "epss-score": 0.03855,
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "attack_vector": "network",
+                "attack_complexity": "low",
+                "privileges_required": "none",
+                "user_interaction": "none",
+                "network_exploitable": true,
+                "exploit_likelihood": "theoretical",
+                "tags": [
+                  "CWE-20",
+                  "attack_vector=network",
+                  "attack_complexity=low",
+                  "privileges_required=none",
+                  "user_interaction=none",
+                  "network_exploitable"
+                ]
+              },
+              "help": {
+                "text": "Flask is vulnerable to Denial of Service via incorrect encoding of JSON data Remediation: Upgrade flask to 0.12.3. Reference: https://osv.dev/vulnerability/CVE-2018-1000656",
+                "markdown": "Flask is vulnerable to Denial of Service via incorrect encoding of JSON data **Remediation:** Upgrade flask to 0.12.3. [Reference](https://osv.dev/vulnerability/CVE-2018-1000656)"
+              },
+              "relationships": [
+                {
+                  "target": {
+                    "id": "20",
+                    "guid": "a8767382-b324-515a-8cc2-49d45d457389",
+                    "toolComponent": {
+                      "name": "CWE",
+                      "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+                    }
+                  },
+                  "kinds": [
+                    "relevant"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "CVE-2018-18074",
+              "shortDescription": {
+                "text": "HIGH: CVE-2018-18074 in requests@2.19.0"
+              },
+              "fullDescription": {
+                "text": "Insufficiently Protected Credentials in Requests"
+              },
+              "helpUri": "https://osv.dev/vulnerability/CVE-2018-18074",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "epss-score": 0.06925,
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                "attack_vector": "network",
+                "attack_complexity": "low",
+                "privileges_required": "none",
+                "user_interaction": "none",
+                "network_exploitable": true,
+                "exploit_likelihood": "theoretical",
+                "tags": [
+                  "CWE-522",
+                  "attack_vector=network",
+                  "attack_complexity=low",
+                  "privileges_required=none",
+                  "user_interaction=none",
+                  "network_exploitable"
+                ]
+              },
+              "help": {
+                "text": "Insufficiently Protected Credentials in Requests Remediation: Upgrade requests to 2.20.0. Reference: https://osv.dev/vulnerability/CVE-2018-18074",
+                "markdown": "Insufficiently Protected Credentials in Requests **Remediation:** Upgrade requests to 2.20.0. [Reference](https://osv.dev/vulnerability/CVE-2018-18074)"
+              },
+              "relationships": [
+                {
+                  "target": {
+                    "id": "522",
+                    "guid": "97c1f8ee-4269-593e-bdd9-0bee429a6f9c",
+                    "toolComponent": {
+                      "name": "CWE",
+                      "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+                    }
+                  },
+                  "kinds": [
+                    "relevant"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "CVE-2019-1010083",
+              "shortDescription": {
+                "text": "HIGH: CVE-2019-1010083 in flask@0.12.2"
+              },
+              "fullDescription": {
+                "text": "Pallets Project Flask is vulnerable to Denial of Service via Unexpected memory usage"
+              },
+              "helpUri": "https://osv.dev/vulnerability/CVE-2019-1010083",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "epss-score": 0.01832,
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "attack_vector": "network",
+                "attack_complexity": "low",
+                "privileges_required": "none",
+                "user_interaction": "none",
+                "network_exploitable": true,
+                "exploit_likelihood": "theoretical",
+                "tags": [
+                  "CWE-400",
+                  "attack_vector=network",
+                  "attack_complexity=low",
+                  "privileges_required=none",
+                  "user_interaction=none",
+                  "network_exploitable"
+                ]
+              },
+              "help": {
+                "text": "Pallets Project Flask is vulnerable to Denial of Service via Unexpected memory usage Remediation: Upgrade flask to 1.0. Reference: https://osv.dev/vulnerability/CVE-2019-1010083",
+                "markdown": "Pallets Project Flask is vulnerable to Denial of Service via Unexpected memory usage **Remediation:** Upgrade flask to 1.0. [Reference](https://osv.dev/vulnerability/CVE-2019-1010083)"
+              },
+              "relationships": [
+                {
+                  "target": {
+                    "id": "400",
+                    "guid": "1ff4ea35-d014-53e1-bb2b-dc340ef111ac",
+                    "toolComponent": {
+                      "name": "CWE",
+                      "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+                    }
+                  },
+                  "kinds": [
+                    "relevant"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "CVE-2023-30861",
+              "shortDescription": {
+                "text": "HIGH: CVE-2023-30861 in flask@0.12.2"
+              },
+              "fullDescription": {
+                "text": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header"
+              },
+              "helpUri": "https://osv.dev/vulnerability/CVE-2023-30861",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "epss-score": 0.0125,
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                "attack_vector": "network",
+                "attack_complexity": "low",
+                "privileges_required": "none",
+                "user_interaction": "none",
+                "network_exploitable": true,
+                "exploit_likelihood": "theoretical",
+                "tags": [
+                  "CWE-539",
+                  "attack_vector=network",
+                  "attack_complexity=low",
+                  "privileges_required=none",
+                  "user_interaction=none",
+                  "network_exploitable"
+                ]
+              },
+              "help": {
+                "text": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header Remediation: Upgrade flask to 2.2.5. Reference: https://osv.dev/vulnerability/CVE-2023-30861",
+                "markdown": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header **Remediation:** Upgrade flask to 2.2.5. [Reference](https://osv.dev/vulnerability/CVE-2023-30861)"
+              },
+              "relationships": [
+                {
+                  "target": {
+                    "id": "539",
+                    "guid": "3bd31ac8-83e1-5b4c-b6c3-ba68c85dca5d",
+                    "toolComponent": {
+                      "name": "CWE",
+                      "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+                    }
+                  },
+                  "kinds": [
+                    "relevant"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "CVE-2023-32681",
+              "shortDescription": {
+                "text": "MEDIUM: CVE-2023-32681 in requests@2.19.0"
+              },
+              "fullDescription": {
+                "text": "Unintended leak of Proxy-Authorization header in requests"
+              },
+              "helpUri": "https://osv.dev/vulnerability/CVE-2023-32681",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "6.1",
+                "epss-score": 0.02974,
+                "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N",
+                "attack_vector": "network",
+                "attack_complexity": "high",
+                "privileges_required": "none",
+                "user_interaction": "required",
+                "network_exploitable": true,
+                "exploit_likelihood": "theoretical",
+                "tags": [
+                  "CWE-200",
+                  "attack_vector=network",
+                  "attack_complexity=high",
+                  "privileges_required=none",
+                  "user_interaction=required",
+                  "network_exploitable"
+                ]
+              },
+              "help": {
+                "text": "Unintended leak of Proxy-Authorization header in requests Remediation: Upgrade requests to 2.31.0. Reference: https://osv.dev/vulnerability/CVE-2023-32681",
+                "markdown": "Unintended leak of Proxy-Authorization header in requests **Remediation:** Upgrade requests to 2.31.0. [Reference](https://osv.dev/vulnerability/CVE-2023-32681)"
+              },
+              "relationships": [
+                {
+                  "target": {
+                    "id": "200",
+                    "guid": "1933dd41-67fb-52f2-aced-b13ded2125b5",
+                    "toolComponent": {
+                      "name": "CWE",
+                      "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+                    }
+                  },
+                  "kinds": [
+                    "relevant"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "CVE-2024-35195",
+              "shortDescription": {
+                "text": "MEDIUM: CVE-2024-35195 in requests@2.19.0"
+              },
+              "fullDescription": {
+                "text": "Requests `Session` object does not verify requests after making first request with verify=False"
+              },
+              "helpUri": "https://osv.dev/vulnerability/CVE-2024-35195",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.6",
+                "epss-score": 0.0034,
+                "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+                "attack_vector": "local",
+                "attack_complexity": "high",
+                "privileges_required": "high",
+                "user_interaction": "required",
+                "network_exploitable": false,
+                "exploit_likelihood": "theoretical",
+                "tags": [
+                  "CWE-670",
+                  "attack_vector=local",
+                  "attack_complexity=high",
+                  "privileges_required=high",
+                  "user_interaction=required"
+                ]
+              },
+              "help": {
+                "text": "Requests `Session` object does not verify requests after making first request with verify=False Remediation: Upgrade requests to 2.32.0. Reference: https://osv.dev/vulnerability/CVE-2024-35195",
+                "markdown": "Requests `Session` object does not verify requests after making first request with verify=False **Remediation:** Upgrade requests to 2.32.0. [Reference](https://osv.dev/vulnerability/CVE-2024-35195)"
+              },
+              "relationships": [
+                {
+                  "target": {
+                    "id": "670",
+                    "guid": "6216830e-97b4-528e-a4d3-c24c3545a91a",
+                    "toolComponent": {
+                      "name": "CWE",
+                      "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+                    }
+                  },
+                  "kinds": [
+                    "relevant"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "CVE-2024-47081",
+              "shortDescription": {
+                "text": "MEDIUM: CVE-2024-47081 in requests@2.19.0"
+              },
+              "fullDescription": {
+                "text": "Requests vulnerable to .netrc credentials leak via malicious URLs"
+              },
+              "helpUri": "https://osv.dev/vulnerability/CVE-2024-47081",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.3",
+                "epss-score": 0.0104,
+                "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+                "attack_vector": "network",
+                "attack_complexity": "high",
+                "privileges_required": "none",
+                "user_interaction": "required",
+                "network_exploitable": true,
+                "exploit_likelihood": "theoretical",
+                "tags": [
+                  "CWE-522",
+                  "attack_vector=network",
+                  "attack_complexity=high",
+                  "privileges_required=none",
+                  "user_interaction=required",
+                  "network_exploitable"
+                ]
+              },
+              "help": {
+                "text": "Requests vulnerable to .netrc credentials leak via malicious URLs Remediation: Upgrade requests to 2.32.4. Reference: https://osv.dev/vulnerability/CVE-2024-47081",
+                "markdown": "Requests vulnerable to .netrc credentials leak via malicious URLs **Remediation:** Upgrade requests to 2.32.4. [Reference](https://osv.dev/vulnerability/CVE-2024-47081)"
+              },
+              "relationships": [
+                {
+                  "target": {
+                    "id": "522",
+                    "guid": "97c1f8ee-4269-593e-bdd9-0bee429a6f9c",
+                    "toolComponent": {
+                      "name": "CWE",
+                      "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+                    }
+                  },
+                  "kinds": [
+                    "relevant"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-25645",
+              "shortDescription": {
+                "text": "MEDIUM: CVE-2026-25645 in requests@2.19.0"
+              },
+              "fullDescription": {
+                "text": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system te"
+              },
+              "helpUri": "https://osv.dev/vulnerability/CVE-2026-25645",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "epss-score": 0.00301,
+                "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+                "attack_vector": "local",
+                "attack_complexity": "low",
+                "privileges_required": "low",
+                "user_interaction": "none",
+                "network_exploitable": false,
+                "exploit_likelihood": "theoretical",
+                "tags": [
+                  "CWE-377",
+                  "attack_vector=local",
+                  "attack_complexity=low",
+                  "privileges_required=low",
+                  "user_interaction=none"
+                ]
+              },
+              "help": {
+                "text": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system te Remediation: Upgrade requests to 2.33.0. Reference: https://osv.dev/vulnerability/CVE-2026-25645",
+                "markdown": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system te **Remediation:** Upgrade requests to 2.33.0. [Reference](https://osv.dev/vulnerability/CVE-2026-25645)"
+              },
+              "relationships": [
+                {
+                  "target": {
+                    "id": "377",
+                    "guid": "e38a871c-f8b7-5fb6-b43f-d8efae8f665e",
+                    "toolComponent": {
+                      "name": "CWE",
+                      "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+                    }
+                  },
+                  "kinds": [
+                    "relevant"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "CVE-2026-27205",
+              "shortDescription": {
+                "text": "MEDIUM: CVE-2026-27205 in flask@0.12.2"
+              },
+              "fullDescription": {
+                "text": "Flask is a web server gateway interface (WSGI) web application framework. In versions 3.1.2 and below, when the session object is accessed, Flask should set the Vary: Cookie header., resulting in a Us"
+              },
+              "helpUri": "https://osv.dev/vulnerability/CVE-2026-27205",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "4.3",
+                "epss-score": 0.00405,
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+                "attack_vector": "network",
+                "attack_complexity": "low",
+                "privileges_required": "none",
+                "user_interaction": "required",
+                "network_exploitable": true,
+                "exploit_likelihood": "theoretical",
+                "tags": [
+                  "CWE-524",
+                  "attack_vector=network",
+                  "attack_complexity=low",
+                  "privileges_required=none",
+                  "user_interaction=required",
+                  "network_exploitable"
+                ]
+              },
+              "help": {
+                "text": "Flask is a web server gateway interface (WSGI) web application framework. In versions 3.1.2 and below, when the session object is accessed, Flask should set the Vary: Cookie header., resulting in a Us Remediation: Upgrade flask to 3.1.3. Reference: https://osv.dev/vulnerability/CVE-2026-27205",
+                "markdown": "Flask is a web server gateway interface (WSGI) web application framework. In versions 3.1.2 and below, when the session object is accessed, Flask should set the Vary: Cookie header., resulting in a Us **Remediation:** Upgrade flask to 3.1.3. [Reference](https://osv.dev/vulnerability/CVE-2026-27205)"
+              },
+              "relationships": [
+                {
+                  "target": {
+                    "id": "524",
+                    "guid": "af4b3d15-1393-57c0-9d06-10c9522cf821",
+                    "toolComponent": {
+                      "name": "CWE",
+                      "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+                    }
+                  },
+                  "kinds": [
+                    "relevant"
+                  ]
+                }
+              ]
+            }
+          ],
+          "supportedTaxonomies": [
+            {
+              "name": "CWE",
+              "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+            }
+          ]
+        },
+        "extensions": [
+          {
+            "name": "owasp-llm-top10",
+            "fullName": "OWASP Top 10 for Large Language Model Applications",
+            "informationUri": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+            "taxa": [
+              {
+                "id": "LLM02"
+              },
+              {
+                "id": "LLM05"
+              },
+              {
+                "id": "LLM10"
+              }
+            ]
+          },
+          {
+            "name": "nist-ai-rmf",
+            "fullName": "NIST AI Risk Management Framework",
+            "informationUri": "https://www.nist.gov/itl/ai-risk-management-framework",
+            "taxa": [
+              {
+                "id": "GOVERN-6.1"
+              },
+              {
+                "id": "MANAGE-1.3"
+              },
+              {
+                "id": "MAP-4.1"
+              }
+            ]
+          },
+          {
+            "name": "owasp-mcp",
+            "fullName": "OWASP MCP Security",
+            "informationUri": "https://owasp.org/",
+            "taxa": [
+              {
+                "id": "MCP04"
+              }
+            ]
+          },
+          {
+            "name": "owasp-agentic",
+            "fullName": "OWASP Agentic AI Security",
+            "informationUri": "https://owasp.org/",
+            "taxa": [
+              {
+                "id": "ASI04"
+              }
+            ]
+          },
+          {
+            "name": "eu-ai-act",
+            "fullName": "EU AI Act",
+            "informationUri": "https://artificialintelligenceact.eu/",
+            "taxa": [
+              {
+                "id": "ART-15"
+              },
+              {
+                "id": "ART-17"
+              },
+              {
+                "id": "ART-9"
+              }
+            ]
+          },
+          {
+            "name": "nist-csf",
+            "fullName": "NIST Cybersecurity Framework",
+            "informationUri": "https://www.nist.gov/cyberframework",
+            "taxa": [
+              {
+                "id": "GV.SC-05"
+              },
+              {
+                "id": "GV.SC-07"
+              },
+              {
+                "id": "ID.RA-05"
+              },
+              {
+                "id": "PR.AA-01"
+              },
+              {
+                "id": "PR.DS-01"
+              },
+              {
+                "id": "RS.AN-03"
+              }
+            ]
+          },
+          {
+            "name": "iso-27001",
+            "fullName": "ISO/IEC 27001",
+            "informationUri": "https://www.iso.org/standard/27001",
+            "taxa": [
+              {
+                "id": "A.5.10"
+              },
+              {
+                "id": "A.5.15"
+              },
+              {
+                "id": "A.5.19"
+              },
+              {
+                "id": "A.5.20"
+              },
+              {
+                "id": "A.5.21"
+              },
+              {
+                "id": "A.5.33"
+              },
+              {
+                "id": "A.8.16"
+              },
+              {
+                "id": "A.8.18"
+              },
+              {
+                "id": "A.8.19"
+              },
+              {
+                "id": "A.8.20"
+              },
+              {
+                "id": "A.8.26"
+              },
+              {
+                "id": "A.8.28"
+              },
+              {
+                "id": "A.8.3"
+              },
+              {
+                "id": "A.8.4"
+              },
+              {
+                "id": "A.8.8"
+              }
+            ]
+          },
+          {
+            "name": "soc2",
+            "fullName": "SOC 2 Trust Services Criteria",
+            "informationUri": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
+            "taxa": [
+              {
+                "id": "CC6.1"
+              },
+              {
+                "id": "CC8.1"
+              },
+              {
+                "id": "CC9.1"
+              },
+              {
+                "id": "CC9.2"
+              }
+            ]
+          },
+          {
+            "name": "cis-controls",
+            "fullName": "CIS Controls",
+            "informationUri": "https://www.cisecurity.org/controls",
+            "taxa": [
+              {
+                "id": "CIS-02.3"
+              },
+              {
+                "id": "CIS-07.4"
+              },
+              {
+                "id": "CIS-16.12"
+              }
+            ]
+          },
+          {
+            "name": "nist-800-53",
+            "fullName": "NIST SP 800-53",
+            "informationUri": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+            "taxa": [
+              {
+                "id": "AC-3"
+              },
+              {
+                "id": "CM-6"
+              },
+              {
+                "id": "CM-7"
+              },
+              {
+                "id": "SC-28"
+              },
+              {
+                "id": "SI-10"
+              },
+              {
+                "id": "SI-2"
+              },
+              {
+                "id": "SI-4"
+              },
+              {
+                "id": "SR-3"
+              }
+            ]
+          },
+          {
+            "name": "fedramp",
+            "fullName": "FedRAMP",
+            "informationUri": "https://www.fedramp.gov/",
+            "taxa": [
+              {
+                "id": "FedRAMP-AC-3"
+              },
+              {
+                "id": "FedRAMP-CM-6"
+              },
+              {
+                "id": "FedRAMP-CM-7"
+              },
+              {
+                "id": "FedRAMP-SC-28"
+              },
+              {
+                "id": "FedRAMP-SI-10"
+              },
+              {
+                "id": "FedRAMP-SI-2"
+              },
+              {
+                "id": "FedRAMP-SI-4"
+              },
+              {
+                "id": "FedRAMP-SR-3"
+              }
+            ]
+          }
+        ]
+      },
+      "results": [
+        {
+          "ruleId": "CVE-2018-1000656",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "CVE-2018-1000656 (high) in flask@0.12.2. Affects agents: project:sample-app. Fix: upgrade to 0.12.3. Exposure path: flask@0.12.2 \u2192 CVE-2018-1000656. Blast radius: 0 cred(s), 0 tool(s) reachable."
+          },
+          "fingerprints": {
+            "agent-bom/v1": "4e52b7e67237a7df2193359c808182cb74c93b488be37b35aa89f35da4ec3e92"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 0,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pkg:pypi:flask@0.12.2",
+                  "kind": "pkg"
+                }
+              ],
+              "message": {
+                "text": "flask@0.12.2"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "vuln:CVE-2018-1000656",
+                  "kind": "finding"
+                }
+              ],
+              "message": {
+                "text": "CVE-2018-1000656"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "advisory_id": "CVE-2018-1000656",
+            "asset_canonical_id": "56dd8ed1-3652-5ba5-be5d-ac2dc7d58b33",
+            "occurrence_id": "b172cf17-5f13-5f92-b0fb-a41b4cacc6dc",
+            "canonical_id": "b172cf17-5f13-5f92-b0fb-a41b4cacc6dc",
+            "owner": null,
+            "sla_due_at": "2027-01-24T13:28:27.864719+00:00",
+            "sla_due_at_source": "severity-kev/v1",
+            "workflow_status": null,
+            "blast_score": 6.5,
+            "match_confidence_tier": "osv_range",
+            "severity_source": "advisory:GHSA-562c-5r94-xh97",
+            "severity_basis": "advisory",
+            "cve_ids": [
+              "CVE-2018-1000656"
+            ],
+            "cwe_ids": [
+              "CWE-20"
+            ],
+            "exposure_path": {
+              "id": "finding:cve-2018-1000656:pypi:flask:0.12.2",
+              "rank": 1,
+              "label": "flask@0.12.2 -> CVE-2018-1000656",
+              "summary": "Vulnerability (CWE-20) has unknown impact because CWE/advisory metadata is missing or unsupported. No credential or tool reach is asserted without evidence.",
+              "riskScore": 6.5,
+              "severity": "high",
+              "source": "pkg:pypi:flask@0.12.2",
+              "target": "vuln:CVE-2018-1000656",
+              "hops": [
+                "pkg:pypi:flask@0.12.2",
+                "vuln:CVE-2018-1000656"
+              ],
+              "relationships": [
+                {
+                  "id": "pkg:pypi:flask@0.12.2->vulnerable_to->vuln:CVE-2018-1000656",
+                  "type": "vulnerable_to",
+                  "source": "pkg:pypi:flask@0.12.2",
+                  "target": "vuln:CVE-2018-1000656"
+                }
+              ],
+              "nodeIds": [
+                "pkg:pypi:flask@0.12.2",
+                "vuln:CVE-2018-1000656"
+              ],
+              "nodeLabels": {
+                "agent:cfg-fb900cf94043:project%3Asample-app": "project:sample-app",
+                "server:cfg-fb900cf94043:project%3Asample-app:0380986a-0fdc-59a9-b147-177c1e4e28df": "sample-app",
+                "vuln:CVE-2018-1000656": "CVE-2018-1000656"
+              },
+              "edgeIds": [
+                "pkg:pypi:flask@0.12.2->vulnerable_to->vuln:CVE-2018-1000656"
+              ],
+              "findings": [
+                "CVE-2018-1000656"
+              ],
+              "affectedAgents": [
+                "project:sample-app"
+              ],
+              "affectedServers": [
+                "sample-app"
+              ],
+              "reachableTools": [],
+              "exposedCredentials": [],
+              "dependencyContext": {
+                "package": "flask",
+                "version": "0.12.2",
+                "ecosystem": "pypi",
+                "direct": true,
+                "dependencyDepth": 0,
+                "reachabilityEvidence": "declaration_only"
+              },
+              "fix": "Upgrade flask to 0.12.3",
+              "evidence": [
+                "1 affected agent(s)",
+                "1 affected server(s)",
+                "EPSS 0.0386"
+              ],
+              "suppressed": false,
+              "provenance": {
+                "source": "blast_radius_output",
+                "graphPersistence": false
+              }
+            },
+            "exposure_chain": "flask@0.12.2 \u2192 CVE-2018-1000656",
+            "epss_score": 0.03855,
+            "is_kev": false,
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "attack_vector": "network",
+            "attack_complexity": "low",
+            "privileges_required": "none",
+            "user_interaction": "none",
+            "network_exploitable": true,
+            "exploit_likelihood": "theoretical",
+            "exposed_credentials": [],
+            "impact_category": "unknown",
+            "attack_vector_summary": "Vulnerability (CWE-20) has unknown impact because CWE/advisory metadata is missing or unsupported. No credential or tool reach is asserted without evidence.",
+            "reachability": "unknown",
+            "symbol_reachability": "",
+            "reachable_affected_symbols": [],
+            "symbol_reachability_reason": "",
+            "runtime_dependency_chain": [],
+            "affected_servers": [
+              "sample-app"
+            ],
+            "affected_agents": [
+              "project:sample-app"
+            ],
+            "exposed_tools": [],
+            "ai_risk_context": "Vulnerability (CWE-20) has unknown impact because CWE/advisory metadata is missing or unsupported. No credential or tool reach is asserted without evidence.",
+            "ai_summary": null,
+            "suppressed": false,
+            "is_malicious": false,
+            "malicious_reason": null,
+            "fixed_version": "0.12.3",
+            "package_discovery_provenance": {
+              "source_type": "unknown",
+              "version_source": "detected",
+              "resolved_from_registry": false
+            },
+            "package_version_provenance": {
+              "declared_name": "flask",
+              "resolved_version": "0.12.2",
+              "version_source": "unknown",
+              "confidence": "unknown",
+              "resolved_from_registry": false,
+              "evidence": [
+                {
+                  "type": "manifest"
+                }
+              ]
+            },
+            "agent_discovery_provenance": [
+              {
+                "source_type": "local_discovery",
+                "observed_via": [
+                  "local_discovery"
+                ],
+                "source": "project",
+                "confidence": "medium"
+              }
+            ],
+            "owasp_tags": [
+              "LLM05"
+            ],
+            "owasp_mcp_tags": [
+              "MCP04"
+            ],
+            "owasp_agentic_tags": [
+              "ASI04"
+            ],
+            "nist_ai_rmf_tags": [
+              "GOVERN-6.1",
+              "MANAGE-1.3",
+              "MAP-4.1"
+            ],
+            "nist_csf_tags": [
+              "GV.SC-05",
+              "GV.SC-07",
+              "ID.RA-05",
+              "PR.DS-01",
+              "RS.AN-03"
+            ],
+            "nist_800_53_tags": [
+              "CM-6",
+              "SI-10",
+              "SI-2",
+              "SI-4",
+              "SR-3"
+            ],
+            "fedramp_tags": [
+              "FedRAMP-CM-6",
+              "FedRAMP-SI-10",
+              "FedRAMP-SI-2",
+              "FedRAMP-SI-4",
+              "FedRAMP-SR-3"
+            ],
+            "eu_ai_act_tags": [
+              "ART-15",
+              "ART-17",
+              "ART-9"
+            ],
+            "iso_27001_tags": [
+              "A.5.19",
+              "A.5.20",
+              "A.5.21",
+              "A.8.28",
+              "A.8.8"
+            ],
+            "soc2_tags": [
+              "CC8.1",
+              "CC9.1",
+              "CC9.2"
+            ],
+            "cis_tags": [
+              "CIS-02.3",
+              "CIS-07.4",
+              "CIS-16.12"
+            ]
+          },
+          "taxa": [
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 0
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 2
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 3
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 11,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 14,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 6,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 6,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "id": "20",
+              "guid": "a8767382-b324-515a-8cc2-49d45d457389",
+              "toolComponent": {
+                "name": "CWE",
+                "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2018-18074",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "CVE-2018-18074 (high) in requests@2.19.0. Affects agents: project:sample-app. Fix: upgrade to 2.20.0. Exposure path: requests@2.19.0 \u2192 CVE-2018-18074. Blast radius: 0 cred(s), 0 tool(s) reachable."
+          },
+          "fingerprints": {
+            "agent-bom/v1": "cf7553ddcd0a9ed148b46b958b189f339c521584b153f47e979f8b1d241c21c3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 0,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pkg:pypi:requests@2.19.0",
+                  "kind": "pkg"
+                }
+              ],
+              "message": {
+                "text": "requests@2.19.0"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "vuln:CVE-2018-18074",
+                  "kind": "finding"
+                }
+              ],
+              "message": {
+                "text": "CVE-2018-18074"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "advisory_id": "CVE-2018-18074",
+            "asset_canonical_id": "215f4cb2-3387-59c5-9805-ba911502ca9d",
+            "occurrence_id": "88a71f9f-a1bf-5ba9-8793-15c8bcfc3f6c",
+            "canonical_id": "88a71f9f-a1bf-5ba9-8793-15c8bcfc3f6c",
+            "owner": null,
+            "sla_due_at": "2027-01-24T13:28:27.864719+00:00",
+            "sla_due_at_source": "severity-kev/v1",
+            "workflow_status": null,
+            "blast_score": 6.5,
+            "match_confidence_tier": "osv_range",
+            "severity_source": "advisory:GHSA-x84v-xcm2-53pg",
+            "severity_basis": "advisory",
+            "cve_ids": [
+              "CVE-2018-18074"
+            ],
+            "cwe_ids": [
+              "CWE-522"
+            ],
+            "exposure_path": {
+              "id": "finding:cve-2018-18074:pypi:requests:2.19.0",
+              "rank": 2,
+              "label": "requests@2.19.0 -> CVE-2018-18074",
+              "summary": "Authentication bypass (CWE-522) enables direct credential compromise.",
+              "riskScore": 6.5,
+              "severity": "high",
+              "source": "pkg:pypi:requests@2.19.0",
+              "target": "vuln:CVE-2018-18074",
+              "hops": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2018-18074"
+              ],
+              "relationships": [
+                {
+                  "id": "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2018-18074",
+                  "type": "vulnerable_to",
+                  "source": "pkg:pypi:requests@2.19.0",
+                  "target": "vuln:CVE-2018-18074"
+                }
+              ],
+              "nodeIds": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2018-18074"
+              ],
+              "nodeLabels": {
+                "agent:cfg-fb900cf94043:project%3Asample-app": "project:sample-app",
+                "server:cfg-fb900cf94043:project%3Asample-app:0380986a-0fdc-59a9-b147-177c1e4e28df": "sample-app",
+                "vuln:CVE-2018-18074": "CVE-2018-18074"
+              },
+              "edgeIds": [
+                "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2018-18074"
+              ],
+              "findings": [
+                "CVE-2018-18074"
+              ],
+              "affectedAgents": [
+                "project:sample-app"
+              ],
+              "affectedServers": [
+                "sample-app"
+              ],
+              "reachableTools": [],
+              "exposedCredentials": [],
+              "dependencyContext": {
+                "package": "requests",
+                "version": "2.19.0",
+                "ecosystem": "pypi",
+                "direct": true,
+                "dependencyDepth": 0,
+                "reachabilityEvidence": "declaration_only"
+              },
+              "fix": "Upgrade requests to 2.20.0",
+              "evidence": [
+                "1 affected agent(s)",
+                "1 affected server(s)",
+                "EPSS 0.0693"
+              ],
+              "suppressed": false,
+              "provenance": {
+                "source": "blast_radius_output",
+                "graphPersistence": false
+              }
+            },
+            "exposure_chain": "requests@2.19.0 \u2192 CVE-2018-18074",
+            "epss_score": 0.06925,
+            "is_kev": false,
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "attack_vector": "network",
+            "attack_complexity": "low",
+            "privileges_required": "none",
+            "user_interaction": "none",
+            "network_exploitable": true,
+            "exploit_likelihood": "theoretical",
+            "exposed_credentials": [],
+            "impact_category": "credential-access",
+            "attack_vector_summary": "Authentication bypass (CWE-522) enables direct credential compromise.",
+            "reachability": "unknown",
+            "symbol_reachability": "",
+            "reachable_affected_symbols": [],
+            "symbol_reachability_reason": "",
+            "runtime_dependency_chain": [],
+            "affected_servers": [
+              "sample-app"
+            ],
+            "affected_agents": [
+              "project:sample-app"
+            ],
+            "exposed_tools": [],
+            "ai_risk_context": "Authentication bypass (CWE-522) enables direct credential compromise.",
+            "ai_summary": null,
+            "suppressed": false,
+            "is_malicious": false,
+            "malicious_reason": null,
+            "fixed_version": "2.20.0",
+            "package_discovery_provenance": {
+              "source_type": "unknown",
+              "version_source": "detected",
+              "resolved_from_registry": false
+            },
+            "package_version_provenance": {
+              "declared_name": "requests",
+              "resolved_version": "2.19.0",
+              "version_source": "unknown",
+              "confidence": "unknown",
+              "resolved_from_registry": false,
+              "evidence": [
+                {
+                  "type": "manifest"
+                }
+              ]
+            },
+            "agent_discovery_provenance": [
+              {
+                "source_type": "local_discovery",
+                "observed_via": [
+                  "local_discovery"
+                ],
+                "source": "project",
+                "confidence": "medium"
+              }
+            ],
+            "owasp_mcp_tags": [
+              "MCP04"
+            ],
+            "owasp_agentic_tags": [
+              "ASI04"
+            ],
+            "nist_ai_rmf_tags": [
+              "GOVERN-6.1",
+              "MANAGE-1.3",
+              "MAP-4.1"
+            ],
+            "nist_csf_tags": [
+              "GV.SC-05",
+              "GV.SC-07",
+              "ID.RA-05",
+              "RS.AN-03"
+            ],
+            "nist_800_53_tags": [
+              "CM-6",
+              "SI-2",
+              "SI-4",
+              "SR-3"
+            ],
+            "fedramp_tags": [
+              "FedRAMP-CM-6",
+              "FedRAMP-SI-2",
+              "FedRAMP-SI-4",
+              "FedRAMP-SR-3"
+            ],
+            "eu_ai_act_tags": [
+              "ART-15",
+              "ART-17",
+              "ART-9"
+            ],
+            "iso_27001_tags": [
+              "A.5.19",
+              "A.5.20",
+              "A.5.21",
+              "A.8.28",
+              "A.8.8"
+            ],
+            "soc2_tags": [
+              "CC8.1",
+              "CC9.1",
+              "CC9.2"
+            ],
+            "cis_tags": [
+              "CIS-02.3",
+              "CIS-07.4"
+            ]
+          },
+          "taxa": [
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 2
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 3
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 11,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 14,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 6,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 6,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "id": "522",
+              "guid": "97c1f8ee-4269-593e-bdd9-0bee429a6f9c",
+              "toolComponent": {
+                "name": "CWE",
+                "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2019-1010083",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "CVE-2019-1010083 (high) in flask@0.12.2. Affects agents: project:sample-app. Fix: upgrade to 1.0. Exposure path: flask@0.12.2 \u2192 CVE-2019-1010083. Blast radius: 0 cred(s), 0 tool(s) reachable."
+          },
+          "fingerprints": {
+            "agent-bom/v1": "f90da5ed916fd53bed62ab69ef678f483831871677a027925db0a109dc07d234"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 0,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pkg:pypi:flask@0.12.2",
+                  "kind": "pkg"
+                }
+              ],
+              "message": {
+                "text": "flask@0.12.2"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "vuln:CVE-2019-1010083",
+                  "kind": "finding"
+                }
+              ],
+              "message": {
+                "text": "CVE-2019-1010083"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "advisory_id": "CVE-2019-1010083",
+            "asset_canonical_id": "56dd8ed1-3652-5ba5-be5d-ac2dc7d58b33",
+            "occurrence_id": "6f240ffe-542f-5806-bda0-c2a17511eefe",
+            "canonical_id": "6f240ffe-542f-5806-bda0-c2a17511eefe",
+            "owner": null,
+            "sla_due_at": "2027-01-24T13:28:27.864719+00:00",
+            "sla_due_at_source": "severity-kev/v1",
+            "workflow_status": null,
+            "blast_score": 6.5,
+            "match_confidence_tier": "osv_range",
+            "severity_source": "advisory:GHSA-5wv5-4vpf-pj6m",
+            "severity_basis": "advisory",
+            "cve_ids": [
+              "CVE-2019-1010083"
+            ],
+            "cwe_ids": [
+              "CWE-400"
+            ],
+            "exposure_path": {
+              "id": "finding:cve-2019-1010083:pypi:flask:0.12.2",
+              "rank": 3,
+              "label": "flask@0.12.2 -> CVE-2019-1010083",
+              "summary": "Denial of service (CWE-400) may disrupt service availability. Does not expose credentials or tools.",
+              "riskScore": 6.5,
+              "severity": "high",
+              "source": "pkg:pypi:flask@0.12.2",
+              "target": "vuln:CVE-2019-1010083",
+              "hops": [
+                "pkg:pypi:flask@0.12.2",
+                "vuln:CVE-2019-1010083"
+              ],
+              "relationships": [
+                {
+                  "id": "pkg:pypi:flask@0.12.2->vulnerable_to->vuln:CVE-2019-1010083",
+                  "type": "vulnerable_to",
+                  "source": "pkg:pypi:flask@0.12.2",
+                  "target": "vuln:CVE-2019-1010083"
+                }
+              ],
+              "nodeIds": [
+                "pkg:pypi:flask@0.12.2",
+                "vuln:CVE-2019-1010083"
+              ],
+              "nodeLabels": {
+                "agent:cfg-fb900cf94043:project%3Asample-app": "project:sample-app",
+                "server:cfg-fb900cf94043:project%3Asample-app:0380986a-0fdc-59a9-b147-177c1e4e28df": "sample-app",
+                "vuln:CVE-2019-1010083": "CVE-2019-1010083"
+              },
+              "edgeIds": [
+                "pkg:pypi:flask@0.12.2->vulnerable_to->vuln:CVE-2019-1010083"
+              ],
+              "findings": [
+                "CVE-2019-1010083"
+              ],
+              "affectedAgents": [
+                "project:sample-app"
+              ],
+              "affectedServers": [
+                "sample-app"
+              ],
+              "reachableTools": [],
+              "exposedCredentials": [],
+              "dependencyContext": {
+                "package": "flask",
+                "version": "0.12.2",
+                "ecosystem": "pypi",
+                "direct": true,
+                "dependencyDepth": 0,
+                "reachabilityEvidence": "declaration_only"
+              },
+              "fix": "Upgrade flask to 1.0",
+              "evidence": [
+                "1 affected agent(s)",
+                "1 affected server(s)",
+                "EPSS 0.0183"
+              ],
+              "suppressed": false,
+              "provenance": {
+                "source": "blast_radius_output",
+                "graphPersistence": false
+              }
+            },
+            "exposure_chain": "flask@0.12.2 \u2192 CVE-2019-1010083",
+            "epss_score": 0.01832,
+            "is_kev": false,
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "attack_vector": "network",
+            "attack_complexity": "low",
+            "privileges_required": "none",
+            "user_interaction": "none",
+            "network_exploitable": true,
+            "exploit_likelihood": "theoretical",
+            "exposed_credentials": [],
+            "impact_category": "availability",
+            "attack_vector_summary": "Denial of service (CWE-400) may disrupt service availability. Does not expose credentials or tools.",
+            "reachability": "unknown",
+            "symbol_reachability": "",
+            "reachable_affected_symbols": [],
+            "symbol_reachability_reason": "",
+            "runtime_dependency_chain": [],
+            "affected_servers": [
+              "sample-app"
+            ],
+            "affected_agents": [
+              "project:sample-app"
+            ],
+            "exposed_tools": [],
+            "ai_risk_context": "Denial of service (CWE-400) may disrupt service availability. Does not expose credentials or tools.",
+            "ai_summary": null,
+            "suppressed": false,
+            "is_malicious": false,
+            "malicious_reason": null,
+            "fixed_version": "1.0",
+            "package_discovery_provenance": {
+              "source_type": "unknown",
+              "version_source": "detected",
+              "resolved_from_registry": false
+            },
+            "package_version_provenance": {
+              "declared_name": "flask",
+              "resolved_version": "0.12.2",
+              "version_source": "unknown",
+              "confidence": "unknown",
+              "resolved_from_registry": false,
+              "evidence": [
+                {
+                  "type": "manifest"
+                }
+              ]
+            },
+            "agent_discovery_provenance": [
+              {
+                "source_type": "local_discovery",
+                "observed_via": [
+                  "local_discovery"
+                ],
+                "source": "project",
+                "confidence": "medium"
+              }
+            ],
+            "owasp_tags": [
+              "LLM10"
+            ],
+            "owasp_mcp_tags": [
+              "MCP04"
+            ],
+            "owasp_agentic_tags": [
+              "ASI04"
+            ],
+            "nist_ai_rmf_tags": [
+              "GOVERN-6.1",
+              "MANAGE-1.3",
+              "MAP-4.1"
+            ],
+            "nist_csf_tags": [
+              "GV.SC-05",
+              "GV.SC-07",
+              "ID.RA-05",
+              "RS.AN-03"
+            ],
+            "nist_800_53_tags": [
+              "CM-6",
+              "CM-7",
+              "SI-2",
+              "SI-4",
+              "SR-3"
+            ],
+            "fedramp_tags": [
+              "FedRAMP-CM-6",
+              "FedRAMP-CM-7",
+              "FedRAMP-SI-2",
+              "FedRAMP-SI-4",
+              "FedRAMP-SR-3"
+            ],
+            "eu_ai_act_tags": [
+              "ART-15",
+              "ART-17",
+              "ART-9"
+            ],
+            "iso_27001_tags": [
+              "A.5.19",
+              "A.5.20",
+              "A.5.21",
+              "A.8.16",
+              "A.8.19",
+              "A.8.28",
+              "A.8.8"
+            ],
+            "soc2_tags": [
+              "CC8.1",
+              "CC9.1",
+              "CC9.2"
+            ],
+            "cis_tags": [
+              "CIS-02.3",
+              "CIS-07.4"
+            ]
+          },
+          "taxa": [
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 0
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 2
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 3
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 6,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 8,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 11,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 14,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 6,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 6,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "id": "400",
+              "guid": "1ff4ea35-d014-53e1-bb2b-dc340ef111ac",
+              "toolComponent": {
+                "name": "CWE",
+                "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2023-30861",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "CVE-2023-30861 (high) in flask@0.12.2. Affects agents: project:sample-app. Fix: upgrade to 2.2.5. Exposure path: flask@0.12.2 \u2192 CVE-2023-30861. Blast radius: 0 cred(s), 0 tool(s) reachable."
+          },
+          "fingerprints": {
+            "agent-bom/v1": "4d20c87f1c6a221fdf52de820e3955de182043c37d94119127a8f3ea036e2187"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 0,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pkg:pypi:flask@0.12.2",
+                  "kind": "pkg"
+                }
+              ],
+              "message": {
+                "text": "flask@0.12.2"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "vuln:CVE-2023-30861",
+                  "kind": "finding"
+                }
+              ],
+              "message": {
+                "text": "CVE-2023-30861"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "advisory_id": "CVE-2023-30861",
+            "asset_canonical_id": "56dd8ed1-3652-5ba5-be5d-ac2dc7d58b33",
+            "occurrence_id": "ec0d6d3e-91ab-5c8b-8278-1ac208d470de",
+            "canonical_id": "ec0d6d3e-91ab-5c8b-8278-1ac208d470de",
+            "owner": null,
+            "sla_due_at": "2027-01-24T13:28:27.864719+00:00",
+            "sla_due_at_source": "severity-kev/v1",
+            "workflow_status": null,
+            "blast_score": 6.5,
+            "match_confidence_tier": "osv_range",
+            "severity_source": "advisory:GHSA-m2qf-hxjv-5gpq",
+            "severity_basis": "advisory",
+            "cve_ids": [
+              "CVE-2023-30861"
+            ],
+            "cwe_ids": [
+              "CWE-539"
+            ],
+            "exposure_path": {
+              "id": "finding:cve-2023-30861:pypi:flask:0.12.2",
+              "rank": 4,
+              "label": "flask@0.12.2 -> CVE-2023-30861",
+              "summary": "Client-side vulnerability (CWE-539) affects end-user browsers. Does not expose server-side credentials or tools.",
+              "riskScore": 6.5,
+              "severity": "high",
+              "source": "pkg:pypi:flask@0.12.2",
+              "target": "vuln:CVE-2023-30861",
+              "hops": [
+                "pkg:pypi:flask@0.12.2",
+                "vuln:CVE-2023-30861"
+              ],
+              "relationships": [
+                {
+                  "id": "pkg:pypi:flask@0.12.2->vulnerable_to->vuln:CVE-2023-30861",
+                  "type": "vulnerable_to",
+                  "source": "pkg:pypi:flask@0.12.2",
+                  "target": "vuln:CVE-2023-30861"
+                }
+              ],
+              "nodeIds": [
+                "pkg:pypi:flask@0.12.2",
+                "vuln:CVE-2023-30861"
+              ],
+              "nodeLabels": {
+                "agent:cfg-fb900cf94043:project%3Asample-app": "project:sample-app",
+                "server:cfg-fb900cf94043:project%3Asample-app:0380986a-0fdc-59a9-b147-177c1e4e28df": "sample-app",
+                "vuln:CVE-2023-30861": "CVE-2023-30861"
+              },
+              "edgeIds": [
+                "pkg:pypi:flask@0.12.2->vulnerable_to->vuln:CVE-2023-30861"
+              ],
+              "findings": [
+                "CVE-2023-30861"
+              ],
+              "affectedAgents": [
+                "project:sample-app"
+              ],
+              "affectedServers": [
+                "sample-app"
+              ],
+              "reachableTools": [],
+              "exposedCredentials": [],
+              "dependencyContext": {
+                "package": "flask",
+                "version": "0.12.2",
+                "ecosystem": "pypi",
+                "direct": true,
+                "dependencyDepth": 0,
+                "reachabilityEvidence": "declaration_only"
+              },
+              "fix": "Upgrade flask to 2.2.5",
+              "evidence": [
+                "1 affected agent(s)",
+                "1 affected server(s)",
+                "EPSS 0.0125"
+              ],
+              "suppressed": false,
+              "provenance": {
+                "source": "blast_radius_output",
+                "graphPersistence": false
+              }
+            },
+            "exposure_chain": "flask@0.12.2 \u2192 CVE-2023-30861",
+            "epss_score": 0.0125,
+            "is_kev": false,
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "attack_vector": "network",
+            "attack_complexity": "low",
+            "privileges_required": "none",
+            "user_interaction": "none",
+            "network_exploitable": true,
+            "exploit_likelihood": "theoretical",
+            "exposed_credentials": [],
+            "impact_category": "client-side",
+            "attack_vector_summary": "Client-side vulnerability (CWE-539) affects end-user browsers. Does not expose server-side credentials or tools.",
+            "reachability": "unknown",
+            "symbol_reachability": "",
+            "reachable_affected_symbols": [],
+            "symbol_reachability_reason": "",
+            "runtime_dependency_chain": [],
+            "affected_servers": [
+              "sample-app"
+            ],
+            "affected_agents": [
+              "project:sample-app"
+            ],
+            "exposed_tools": [],
+            "ai_risk_context": "Client-side vulnerability (CWE-539) affects end-user browsers. Does not expose server-side credentials or tools.",
+            "ai_summary": null,
+            "suppressed": false,
+            "is_malicious": false,
+            "malicious_reason": null,
+            "fixed_version": "2.2.5",
+            "package_discovery_provenance": {
+              "source_type": "unknown",
+              "version_source": "detected",
+              "resolved_from_registry": false
+            },
+            "package_version_provenance": {
+              "declared_name": "flask",
+              "resolved_version": "0.12.2",
+              "version_source": "unknown",
+              "confidence": "unknown",
+              "resolved_from_registry": false,
+              "evidence": [
+                {
+                  "type": "manifest"
+                }
+              ]
+            },
+            "agent_discovery_provenance": [
+              {
+                "source_type": "local_discovery",
+                "observed_via": [
+                  "local_discovery"
+                ],
+                "source": "project",
+                "confidence": "medium"
+              }
+            ],
+            "owasp_mcp_tags": [
+              "MCP04"
+            ],
+            "owasp_agentic_tags": [
+              "ASI04"
+            ],
+            "nist_ai_rmf_tags": [
+              "GOVERN-6.1",
+              "MANAGE-1.3",
+              "MAP-4.1"
+            ],
+            "nist_csf_tags": [
+              "GV.SC-05",
+              "GV.SC-07",
+              "ID.RA-05",
+              "RS.AN-03"
+            ],
+            "nist_800_53_tags": [
+              "CM-6",
+              "SI-2",
+              "SI-4",
+              "SR-3"
+            ],
+            "fedramp_tags": [
+              "FedRAMP-CM-6",
+              "FedRAMP-SI-2",
+              "FedRAMP-SI-4",
+              "FedRAMP-SR-3"
+            ],
+            "eu_ai_act_tags": [
+              "ART-15",
+              "ART-17",
+              "ART-9"
+            ],
+            "iso_27001_tags": [
+              "A.5.19",
+              "A.5.20",
+              "A.5.21",
+              "A.8.28",
+              "A.8.8"
+            ],
+            "soc2_tags": [
+              "CC8.1",
+              "CC9.1",
+              "CC9.2"
+            ],
+            "cis_tags": [
+              "CIS-02.3",
+              "CIS-07.4"
+            ]
+          },
+          "taxa": [
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 2
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 3
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 11,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 14,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 6,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 6,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "id": "539",
+              "guid": "3bd31ac8-83e1-5b4c-b6c3-ba68c85dca5d",
+              "toolComponent": {
+                "name": "CWE",
+                "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2023-32681",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "CVE-2023-32681 (medium) in requests@2.19.0. Affects agents: project:sample-app. Fix: upgrade to 2.31.0. Exposure path: requests@2.19.0 \u2192 CVE-2023-32681. Blast radius: 0 cred(s), 0 tool(s) reachable."
+          },
+          "fingerprints": {
+            "agent-bom/v1": "0d089955e8aad9baea9f0cd3388ae345d8f789fca05cf14ec06f29c9e1734c26"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 0,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pkg:pypi:requests@2.19.0",
+                  "kind": "pkg"
+                }
+              ],
+              "message": {
+                "text": "requests@2.19.0"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "vuln:CVE-2023-32681",
+                  "kind": "finding"
+                }
+              ],
+              "message": {
+                "text": "CVE-2023-32681"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "advisory_id": "CVE-2023-32681",
+            "asset_canonical_id": "215f4cb2-3387-59c5-9805-ba911502ca9d",
+            "occurrence_id": "bb128c65-4ff8-55c2-8e53-3f0c3b139fc0",
+            "canonical_id": "bb128c65-4ff8-55c2-8e53-3f0c3b139fc0",
+            "owner": null,
+            "sla_due_at": "2027-03-25T13:28:27.864719+00:00",
+            "sla_due_at_source": "severity-kev/v1",
+            "workflow_status": null,
+            "blast_score": 4.5,
+            "match_confidence_tier": "osv_range",
+            "severity_source": "advisory:GHSA-j8r2-6x86-q33q",
+            "severity_basis": "advisory",
+            "cve_ids": [
+              "CVE-2023-32681"
+            ],
+            "cwe_ids": [
+              "CWE-200"
+            ],
+            "exposure_path": {
+              "id": "finding:cve-2023-32681:pypi:requests:2.19.0",
+              "rank": 5,
+              "label": "requests@2.19.0 -> CVE-2023-32681",
+              "summary": "Information disclosure (CWE-200) may expose sensitive data.",
+              "riskScore": 4.5,
+              "severity": "medium",
+              "source": "pkg:pypi:requests@2.19.0",
+              "target": "vuln:CVE-2023-32681",
+              "hops": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2023-32681"
+              ],
+              "relationships": [
+                {
+                  "id": "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2023-32681",
+                  "type": "vulnerable_to",
+                  "source": "pkg:pypi:requests@2.19.0",
+                  "target": "vuln:CVE-2023-32681"
+                }
+              ],
+              "nodeIds": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2023-32681"
+              ],
+              "nodeLabels": {
+                "agent:cfg-fb900cf94043:project%3Asample-app": "project:sample-app",
+                "server:cfg-fb900cf94043:project%3Asample-app:0380986a-0fdc-59a9-b147-177c1e4e28df": "sample-app",
+                "vuln:CVE-2023-32681": "CVE-2023-32681"
+              },
+              "edgeIds": [
+                "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2023-32681"
+              ],
+              "findings": [
+                "CVE-2023-32681"
+              ],
+              "affectedAgents": [
+                "project:sample-app"
+              ],
+              "affectedServers": [
+                "sample-app"
+              ],
+              "reachableTools": [],
+              "exposedCredentials": [],
+              "dependencyContext": {
+                "package": "requests",
+                "version": "2.19.0",
+                "ecosystem": "pypi",
+                "direct": true,
+                "dependencyDepth": 0,
+                "reachabilityEvidence": "declaration_only"
+              },
+              "fix": "Upgrade requests to 2.31.0",
+              "evidence": [
+                "1 affected agent(s)",
+                "1 affected server(s)",
+                "EPSS 0.0297"
+              ],
+              "suppressed": false,
+              "provenance": {
+                "source": "blast_radius_output",
+                "graphPersistence": false
+              }
+            },
+            "exposure_chain": "requests@2.19.0 \u2192 CVE-2023-32681",
+            "epss_score": 0.02974,
+            "is_kev": false,
+            "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N",
+            "attack_vector": "network",
+            "attack_complexity": "high",
+            "privileges_required": "none",
+            "user_interaction": "required",
+            "network_exploitable": true,
+            "exploit_likelihood": "theoretical",
+            "exposed_credentials": [],
+            "impact_category": "data-leak",
+            "attack_vector_summary": "Information disclosure (CWE-200) may expose sensitive data.",
+            "reachability": "unknown",
+            "symbol_reachability": "",
+            "reachable_affected_symbols": [],
+            "symbol_reachability_reason": "",
+            "runtime_dependency_chain": [],
+            "affected_servers": [
+              "sample-app"
+            ],
+            "affected_agents": [
+              "project:sample-app"
+            ],
+            "exposed_tools": [],
+            "ai_risk_context": "Information disclosure (CWE-200) may expose sensitive data.",
+            "ai_summary": null,
+            "suppressed": false,
+            "is_malicious": false,
+            "malicious_reason": null,
+            "fixed_version": "2.31.0",
+            "package_discovery_provenance": {
+              "source_type": "unknown",
+              "version_source": "detected",
+              "resolved_from_registry": false
+            },
+            "package_version_provenance": {
+              "declared_name": "requests",
+              "resolved_version": "2.19.0",
+              "version_source": "unknown",
+              "confidence": "unknown",
+              "resolved_from_registry": false,
+              "evidence": [
+                {
+                  "type": "manifest"
+                }
+              ]
+            },
+            "agent_discovery_provenance": [
+              {
+                "source_type": "local_discovery",
+                "observed_via": [
+                  "local_discovery"
+                ],
+                "source": "project",
+                "confidence": "medium"
+              }
+            ],
+            "owasp_tags": [
+              "LLM02"
+            ],
+            "owasp_mcp_tags": [
+              "MCP04"
+            ],
+            "owasp_agentic_tags": [
+              "ASI04"
+            ],
+            "nist_ai_rmf_tags": [
+              "GOVERN-6.1",
+              "MANAGE-1.3",
+              "MAP-4.1"
+            ],
+            "nist_csf_tags": [
+              "GV.SC-05",
+              "GV.SC-07",
+              "PR.AA-01",
+              "RS.AN-03"
+            ],
+            "nist_800_53_tags": [
+              "AC-3",
+              "CM-6",
+              "SC-28",
+              "SI-2",
+              "SR-3"
+            ],
+            "fedramp_tags": [
+              "FedRAMP-AC-3",
+              "FedRAMP-CM-6",
+              "FedRAMP-SC-28",
+              "FedRAMP-SI-2",
+              "FedRAMP-SR-3"
+            ],
+            "eu_ai_act_tags": [
+              "ART-15",
+              "ART-17",
+              "ART-9"
+            ],
+            "iso_27001_tags": [
+              "A.5.10",
+              "A.5.15",
+              "A.5.19",
+              "A.5.21",
+              "A.5.33",
+              "A.8.18",
+              "A.8.20",
+              "A.8.26",
+              "A.8.28",
+              "A.8.3",
+              "A.8.4",
+              "A.8.8"
+            ],
+            "soc2_tags": [
+              "CC6.1",
+              "CC8.1",
+              "CC9.1",
+              "CC9.2"
+            ],
+            "cis_tags": [
+              "CIS-07.4"
+            ]
+          },
+          "taxa": [
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 0
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 2
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 3
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 9,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 10,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 11,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 12,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 13,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 14,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "id": "200",
+              "guid": "1933dd41-67fb-52f2-aced-b13ded2125b5",
+              "toolComponent": {
+                "name": "CWE",
+                "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2024-35195",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "CVE-2024-35195 (medium) in requests@2.19.0. Affects agents: project:sample-app. Fix: upgrade to 2.32.0. Exposure path: requests@2.19.0 \u2192 CVE-2024-35195. Blast radius: 0 cred(s), 0 tool(s) reachable."
+          },
+          "fingerprints": {
+            "agent-bom/v1": "a128cb9a214c93d7fea0b6ec491c90ae99e5110af11357a6d2e645ea224874e3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 0,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pkg:pypi:requests@2.19.0",
+                  "kind": "pkg"
+                }
+              ],
+              "message": {
+                "text": "requests@2.19.0"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "vuln:CVE-2024-35195",
+                  "kind": "finding"
+                }
+              ],
+              "message": {
+                "text": "CVE-2024-35195"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "advisory_id": "CVE-2024-35195",
+            "asset_canonical_id": "215f4cb2-3387-59c5-9805-ba911502ca9d",
+            "occurrence_id": "d3934ca5-0177-58c6-8684-0dfd23f37b2a",
+            "canonical_id": "d3934ca5-0177-58c6-8684-0dfd23f37b2a",
+            "owner": null,
+            "sla_due_at": "2027-03-25T13:28:27.864719+00:00",
+            "sla_due_at_source": "severity-kev/v1",
+            "workflow_status": null,
+            "blast_score": 4.5,
+            "match_confidence_tier": "osv_range",
+            "severity_source": "advisory:GHSA-9wx4-h78v-vm56",
+            "severity_basis": "advisory",
+            "cve_ids": [
+              "CVE-2024-35195"
+            ],
+            "cwe_ids": [
+              "CWE-670"
+            ],
+            "exposure_path": {
+              "id": "finding:cve-2024-35195:pypi:requests:2.19.0",
+              "rank": 6,
+              "label": "requests@2.19.0 -> CVE-2024-35195",
+              "summary": "Vulnerability (CWE-670) has unknown impact because CWE/advisory metadata is missing or unsupported. No credential or tool reach is asserted without evidence.",
+              "riskScore": 4.5,
+              "severity": "medium",
+              "source": "pkg:pypi:requests@2.19.0",
+              "target": "vuln:CVE-2024-35195",
+              "hops": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2024-35195"
+              ],
+              "relationships": [
+                {
+                  "id": "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2024-35195",
+                  "type": "vulnerable_to",
+                  "source": "pkg:pypi:requests@2.19.0",
+                  "target": "vuln:CVE-2024-35195"
+                }
+              ],
+              "nodeIds": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2024-35195"
+              ],
+              "nodeLabels": {
+                "agent:cfg-fb900cf94043:project%3Asample-app": "project:sample-app",
+                "server:cfg-fb900cf94043:project%3Asample-app:0380986a-0fdc-59a9-b147-177c1e4e28df": "sample-app",
+                "vuln:CVE-2024-35195": "CVE-2024-35195"
+              },
+              "edgeIds": [
+                "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2024-35195"
+              ],
+              "findings": [
+                "CVE-2024-35195"
+              ],
+              "affectedAgents": [
+                "project:sample-app"
+              ],
+              "affectedServers": [
+                "sample-app"
+              ],
+              "reachableTools": [],
+              "exposedCredentials": [],
+              "dependencyContext": {
+                "package": "requests",
+                "version": "2.19.0",
+                "ecosystem": "pypi",
+                "direct": true,
+                "dependencyDepth": 0,
+                "reachabilityEvidence": "declaration_only"
+              },
+              "fix": "Upgrade requests to 2.32.0",
+              "evidence": [
+                "1 affected agent(s)",
+                "1 affected server(s)",
+                "EPSS 0.0034"
+              ],
+              "suppressed": false,
+              "provenance": {
+                "source": "blast_radius_output",
+                "graphPersistence": false
+              }
+            },
+            "exposure_chain": "requests@2.19.0 \u2192 CVE-2024-35195",
+            "epss_score": 0.0034,
+            "is_kev": false,
+            "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+            "attack_vector": "local",
+            "attack_complexity": "high",
+            "privileges_required": "high",
+            "user_interaction": "required",
+            "network_exploitable": false,
+            "exploit_likelihood": "theoretical",
+            "exposed_credentials": [],
+            "impact_category": "unknown",
+            "attack_vector_summary": "Vulnerability (CWE-670) has unknown impact because CWE/advisory metadata is missing or unsupported. No credential or tool reach is asserted without evidence.",
+            "reachability": "unknown",
+            "symbol_reachability": "",
+            "reachable_affected_symbols": [],
+            "symbol_reachability_reason": "",
+            "runtime_dependency_chain": [],
+            "affected_servers": [
+              "sample-app"
+            ],
+            "affected_agents": [
+              "project:sample-app"
+            ],
+            "exposed_tools": [],
+            "ai_risk_context": "Vulnerability (CWE-670) has unknown impact because CWE/advisory metadata is missing or unsupported. No credential or tool reach is asserted without evidence.",
+            "ai_summary": null,
+            "suppressed": false,
+            "is_malicious": false,
+            "malicious_reason": null,
+            "fixed_version": "2.32.0",
+            "package_discovery_provenance": {
+              "source_type": "unknown",
+              "version_source": "detected",
+              "resolved_from_registry": false
+            },
+            "package_version_provenance": {
+              "declared_name": "requests",
+              "resolved_version": "2.19.0",
+              "version_source": "unknown",
+              "confidence": "unknown",
+              "resolved_from_registry": false,
+              "evidence": [
+                {
+                  "type": "manifest"
+                }
+              ]
+            },
+            "agent_discovery_provenance": [
+              {
+                "source_type": "local_discovery",
+                "observed_via": [
+                  "local_discovery"
+                ],
+                "source": "project",
+                "confidence": "medium"
+              }
+            ],
+            "owasp_mcp_tags": [
+              "MCP04"
+            ],
+            "owasp_agentic_tags": [
+              "ASI04"
+            ],
+            "nist_ai_rmf_tags": [
+              "GOVERN-6.1",
+              "MANAGE-1.3",
+              "MAP-4.1"
+            ],
+            "nist_csf_tags": [
+              "GV.SC-05",
+              "GV.SC-07",
+              "RS.AN-03"
+            ],
+            "nist_800_53_tags": [
+              "CM-6",
+              "SI-2",
+              "SR-3"
+            ],
+            "fedramp_tags": [
+              "FedRAMP-CM-6",
+              "FedRAMP-SI-2",
+              "FedRAMP-SR-3"
+            ],
+            "eu_ai_act_tags": [
+              "ART-15",
+              "ART-17",
+              "ART-9"
+            ],
+            "iso_27001_tags": [
+              "A.5.19",
+              "A.5.21",
+              "A.8.28",
+              "A.8.8"
+            ],
+            "soc2_tags": [
+              "CC8.1",
+              "CC9.1",
+              "CC9.2"
+            ],
+            "cis_tags": [
+              "CIS-07.4"
+            ]
+          },
+          "taxa": [
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 2
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 3
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 11,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 14,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "id": "670",
+              "guid": "6216830e-97b4-528e-a4d3-c24c3545a91a",
+              "toolComponent": {
+                "name": "CWE",
+                "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2024-47081",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "CVE-2024-47081 (medium) in requests@2.19.0. Affects agents: project:sample-app. Fix: upgrade to 2.32.4. Exposure path: requests@2.19.0 \u2192 CVE-2024-47081. Blast radius: 0 cred(s), 0 tool(s) reachable."
+          },
+          "fingerprints": {
+            "agent-bom/v1": "302b204d665dc29185d4c2e17ab35832c7d041fea58ea5d567c2bf5a586cd545"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 0,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pkg:pypi:requests@2.19.0",
+                  "kind": "pkg"
+                }
+              ],
+              "message": {
+                "text": "requests@2.19.0"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "vuln:CVE-2024-47081",
+                  "kind": "finding"
+                }
+              ],
+              "message": {
+                "text": "CVE-2024-47081"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "advisory_id": "CVE-2024-47081",
+            "asset_canonical_id": "215f4cb2-3387-59c5-9805-ba911502ca9d",
+            "occurrence_id": "ce99287e-86ee-5f77-bf13-c9870b87f59d",
+            "canonical_id": "ce99287e-86ee-5f77-bf13-c9870b87f59d",
+            "owner": null,
+            "sla_due_at": "2027-03-25T13:28:27.864719+00:00",
+            "sla_due_at_source": "severity-kev/v1",
+            "workflow_status": null,
+            "blast_score": 4.5,
+            "match_confidence_tier": "osv_range",
+            "severity_source": "advisory:GHSA-9hjg-9r4m-mvj7",
+            "severity_basis": "advisory",
+            "cve_ids": [
+              "CVE-2024-47081"
+            ],
+            "cwe_ids": [
+              "CWE-522"
+            ],
+            "exposure_path": {
+              "id": "finding:cve-2024-47081:pypi:requests:2.19.0",
+              "rank": 7,
+              "label": "requests@2.19.0 -> CVE-2024-47081",
+              "summary": "Authentication bypass (CWE-522) enables direct credential compromise.",
+              "riskScore": 4.5,
+              "severity": "medium",
+              "source": "pkg:pypi:requests@2.19.0",
+              "target": "vuln:CVE-2024-47081",
+              "hops": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2024-47081"
+              ],
+              "relationships": [
+                {
+                  "id": "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2024-47081",
+                  "type": "vulnerable_to",
+                  "source": "pkg:pypi:requests@2.19.0",
+                  "target": "vuln:CVE-2024-47081"
+                }
+              ],
+              "nodeIds": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2024-47081"
+              ],
+              "nodeLabels": {
+                "agent:cfg-fb900cf94043:project%3Asample-app": "project:sample-app",
+                "server:cfg-fb900cf94043:project%3Asample-app:0380986a-0fdc-59a9-b147-177c1e4e28df": "sample-app",
+                "vuln:CVE-2024-47081": "CVE-2024-47081"
+              },
+              "edgeIds": [
+                "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2024-47081"
+              ],
+              "findings": [
+                "CVE-2024-47081"
+              ],
+              "affectedAgents": [
+                "project:sample-app"
+              ],
+              "affectedServers": [
+                "sample-app"
+              ],
+              "reachableTools": [],
+              "exposedCredentials": [],
+              "dependencyContext": {
+                "package": "requests",
+                "version": "2.19.0",
+                "ecosystem": "pypi",
+                "direct": true,
+                "dependencyDepth": 0,
+                "reachabilityEvidence": "declaration_only"
+              },
+              "fix": "Upgrade requests to 2.32.4",
+              "evidence": [
+                "1 affected agent(s)",
+                "1 affected server(s)",
+                "EPSS 0.0104"
+              ],
+              "suppressed": false,
+              "provenance": {
+                "source": "blast_radius_output",
+                "graphPersistence": false
+              }
+            },
+            "exposure_chain": "requests@2.19.0 \u2192 CVE-2024-47081",
+            "epss_score": 0.0104,
+            "is_kev": false,
+            "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+            "attack_vector": "network",
+            "attack_complexity": "high",
+            "privileges_required": "none",
+            "user_interaction": "required",
+            "network_exploitable": true,
+            "exploit_likelihood": "theoretical",
+            "exposed_credentials": [],
+            "impact_category": "credential-access",
+            "attack_vector_summary": "Authentication bypass (CWE-522) enables direct credential compromise.",
+            "reachability": "unknown",
+            "symbol_reachability": "",
+            "reachable_affected_symbols": [],
+            "symbol_reachability_reason": "",
+            "runtime_dependency_chain": [],
+            "affected_servers": [
+              "sample-app"
+            ],
+            "affected_agents": [
+              "project:sample-app"
+            ],
+            "exposed_tools": [],
+            "ai_risk_context": "Authentication bypass (CWE-522) enables direct credential compromise.",
+            "ai_summary": null,
+            "suppressed": false,
+            "is_malicious": false,
+            "malicious_reason": null,
+            "fixed_version": "2.32.4",
+            "package_discovery_provenance": {
+              "source_type": "unknown",
+              "version_source": "detected",
+              "resolved_from_registry": false
+            },
+            "package_version_provenance": {
+              "declared_name": "requests",
+              "resolved_version": "2.19.0",
+              "version_source": "unknown",
+              "confidence": "unknown",
+              "resolved_from_registry": false,
+              "evidence": [
+                {
+                  "type": "manifest"
+                }
+              ]
+            },
+            "agent_discovery_provenance": [
+              {
+                "source_type": "local_discovery",
+                "observed_via": [
+                  "local_discovery"
+                ],
+                "source": "project",
+                "confidence": "medium"
+              }
+            ],
+            "owasp_mcp_tags": [
+              "MCP04"
+            ],
+            "owasp_agentic_tags": [
+              "ASI04"
+            ],
+            "nist_ai_rmf_tags": [
+              "GOVERN-6.1",
+              "MANAGE-1.3",
+              "MAP-4.1"
+            ],
+            "nist_csf_tags": [
+              "GV.SC-05",
+              "GV.SC-07",
+              "RS.AN-03"
+            ],
+            "nist_800_53_tags": [
+              "CM-6",
+              "SI-2",
+              "SR-3"
+            ],
+            "fedramp_tags": [
+              "FedRAMP-CM-6",
+              "FedRAMP-SI-2",
+              "FedRAMP-SR-3"
+            ],
+            "eu_ai_act_tags": [
+              "ART-15",
+              "ART-17",
+              "ART-9"
+            ],
+            "iso_27001_tags": [
+              "A.5.19",
+              "A.5.21",
+              "A.8.28",
+              "A.8.8"
+            ],
+            "soc2_tags": [
+              "CC8.1",
+              "CC9.1",
+              "CC9.2"
+            ],
+            "cis_tags": [
+              "CIS-07.4"
+            ]
+          },
+          "taxa": [
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 2
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 3
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 11,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 14,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "id": "522",
+              "guid": "97c1f8ee-4269-593e-bdd9-0bee429a6f9c",
+              "toolComponent": {
+                "name": "CWE",
+                "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-25645",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "CVE-2026-25645 (medium) in requests@2.19.0. Affects agents: project:sample-app. Fix: upgrade to 2.33.0. Exposure path: requests@2.19.0 \u2192 CVE-2026-25645. Blast radius: 0 cred(s), 0 tool(s) reachable."
+          },
+          "fingerprints": {
+            "agent-bom/v1": "4f0c5637da703e3f6157bef448a749c602ca8bf8d7bd1eb1f82c0455e401f672"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 0,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pkg:pypi:requests@2.19.0",
+                  "kind": "pkg"
+                }
+              ],
+              "message": {
+                "text": "requests@2.19.0"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "vuln:CVE-2026-25645",
+                  "kind": "finding"
+                }
+              ],
+              "message": {
+                "text": "CVE-2026-25645"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "advisory_id": "CVE-2026-25645",
+            "asset_canonical_id": "215f4cb2-3387-59c5-9805-ba911502ca9d",
+            "occurrence_id": "52f05a0b-950b-5f20-8595-f210582cfe83",
+            "canonical_id": "52f05a0b-950b-5f20-8595-f210582cfe83",
+            "owner": null,
+            "sla_due_at": "2027-03-25T13:28:27.864719+00:00",
+            "sla_due_at_source": "severity-kev/v1",
+            "workflow_status": null,
+            "blast_score": 4.5,
+            "match_confidence_tier": "osv_range",
+            "severity_source": "advisory:PYSEC-2026-2275",
+            "severity_basis": "advisory",
+            "cve_ids": [
+              "CVE-2026-25645"
+            ],
+            "cwe_ids": [
+              "CWE-377"
+            ],
+            "exposure_path": {
+              "id": "finding:cve-2026-25645:pypi:requests:2.19.0",
+              "rank": 8,
+              "label": "requests@2.19.0 -> CVE-2026-25645",
+              "summary": "Vulnerability (CWE-377) has unknown impact because CWE/advisory metadata is missing or unsupported. No credential or tool reach is asserted without evidence.",
+              "riskScore": 4.5,
+              "severity": "medium",
+              "source": "pkg:pypi:requests@2.19.0",
+              "target": "vuln:CVE-2026-25645",
+              "hops": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2026-25645"
+              ],
+              "relationships": [
+                {
+                  "id": "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2026-25645",
+                  "type": "vulnerable_to",
+                  "source": "pkg:pypi:requests@2.19.0",
+                  "target": "vuln:CVE-2026-25645"
+                }
+              ],
+              "nodeIds": [
+                "pkg:pypi:requests@2.19.0",
+                "vuln:CVE-2026-25645"
+              ],
+              "nodeLabels": {
+                "agent:cfg-fb900cf94043:project%3Asample-app": "project:sample-app",
+                "server:cfg-fb900cf94043:project%3Asample-app:0380986a-0fdc-59a9-b147-177c1e4e28df": "sample-app",
+                "vuln:CVE-2026-25645": "CVE-2026-25645"
+              },
+              "edgeIds": [
+                "pkg:pypi:requests@2.19.0->vulnerable_to->vuln:CVE-2026-25645"
+              ],
+              "findings": [
+                "CVE-2026-25645"
+              ],
+              "affectedAgents": [
+                "project:sample-app"
+              ],
+              "affectedServers": [
+                "sample-app"
+              ],
+              "reachableTools": [],
+              "exposedCredentials": [],
+              "dependencyContext": {
+                "package": "requests",
+                "version": "2.19.0",
+                "ecosystem": "pypi",
+                "direct": true,
+                "dependencyDepth": 0,
+                "reachabilityEvidence": "declaration_only"
+              },
+              "fix": "Upgrade requests to 2.33.0",
+              "evidence": [
+                "1 affected agent(s)",
+                "1 affected server(s)",
+                "EPSS 0.0030"
+              ],
+              "suppressed": false,
+              "provenance": {
+                "source": "blast_radius_output",
+                "graphPersistence": false
+              }
+            },
+            "exposure_chain": "requests@2.19.0 \u2192 CVE-2026-25645",
+            "epss_score": 0.00301,
+            "is_kev": false,
+            "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+            "attack_vector": "local",
+            "attack_complexity": "low",
+            "privileges_required": "low",
+            "user_interaction": "none",
+            "network_exploitable": false,
+            "exploit_likelihood": "theoretical",
+            "exposed_credentials": [],
+            "impact_category": "unknown",
+            "attack_vector_summary": "Vulnerability (CWE-377) has unknown impact because CWE/advisory metadata is missing or unsupported. No credential or tool reach is asserted without evidence.",
+            "reachability": "unknown",
+            "symbol_reachability": "",
+            "reachable_affected_symbols": [],
+            "symbol_reachability_reason": "",
+            "runtime_dependency_chain": [],
+            "affected_servers": [
+              "sample-app"
+            ],
+            "affected_agents": [
+              "project:sample-app"
+            ],
+            "exposed_tools": [],
+            "ai_risk_context": "Vulnerability (CWE-377) has unknown impact because CWE/advisory metadata is missing or unsupported. No credential or tool reach is asserted without evidence.",
+            "ai_summary": null,
+            "suppressed": false,
+            "is_malicious": false,
+            "malicious_reason": null,
+            "fixed_version": "2.33.0",
+            "package_discovery_provenance": {
+              "source_type": "unknown",
+              "version_source": "detected",
+              "resolved_from_registry": false
+            },
+            "package_version_provenance": {
+              "declared_name": "requests",
+              "resolved_version": "2.19.0",
+              "version_source": "unknown",
+              "confidence": "unknown",
+              "resolved_from_registry": false,
+              "evidence": [
+                {
+                  "type": "manifest"
+                }
+              ]
+            },
+            "agent_discovery_provenance": [
+              {
+                "source_type": "local_discovery",
+                "observed_via": [
+                  "local_discovery"
+                ],
+                "source": "project",
+                "confidence": "medium"
+              }
+            ],
+            "owasp_mcp_tags": [
+              "MCP04"
+            ],
+            "owasp_agentic_tags": [
+              "ASI04"
+            ],
+            "nist_ai_rmf_tags": [
+              "GOVERN-6.1",
+              "MANAGE-1.3",
+              "MAP-4.1"
+            ],
+            "nist_csf_tags": [
+              "GV.SC-05",
+              "GV.SC-07",
+              "RS.AN-03"
+            ],
+            "nist_800_53_tags": [
+              "CM-6",
+              "SI-2",
+              "SR-3"
+            ],
+            "fedramp_tags": [
+              "FedRAMP-CM-6",
+              "FedRAMP-SI-2",
+              "FedRAMP-SR-3"
+            ],
+            "eu_ai_act_tags": [
+              "ART-15",
+              "ART-17",
+              "ART-9"
+            ],
+            "iso_27001_tags": [
+              "A.5.19",
+              "A.5.21",
+              "A.8.28",
+              "A.8.8"
+            ],
+            "soc2_tags": [
+              "CC8.1",
+              "CC9.1",
+              "CC9.2"
+            ],
+            "cis_tags": [
+              "CIS-07.4"
+            ]
+          },
+          "taxa": [
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 2
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 3
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 11,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 14,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "id": "377",
+              "guid": "e38a871c-f8b7-5fb6-b43f-d8efae8f665e",
+              "toolComponent": {
+                "name": "CWE",
+                "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-27205",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "CVE-2026-27205 (medium) in flask@0.12.2. Affects agents: project:sample-app. Fix: upgrade to 3.1.3. Exposure path: flask@0.12.2 \u2192 CVE-2026-27205. Blast radius: 0 cred(s), 0 tool(s) reachable."
+          },
+          "fingerprints": {
+            "agent-bom/v1": "4f0e5108356241fbbb92df48788972dca78eaced976939377c74844f01cd028a"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 0,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pkg:pypi:flask@0.12.2",
+                  "kind": "pkg"
+                }
+              ],
+              "message": {
+                "text": "flask@0.12.2"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "vuln:CVE-2026-27205",
+                  "kind": "finding"
+                }
+              ],
+              "message": {
+                "text": "CVE-2026-27205"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "advisory_id": "CVE-2026-27205",
+            "asset_canonical_id": "56dd8ed1-3652-5ba5-be5d-ac2dc7d58b33",
+            "occurrence_id": "9cd0dd69-3470-5b36-9c05-f1dc30b84ec1",
+            "canonical_id": "9cd0dd69-3470-5b36-9c05-f1dc30b84ec1",
+            "owner": null,
+            "sla_due_at": "2027-03-25T13:28:27.864719+00:00",
+            "sla_due_at_source": "severity-kev/v1",
+            "workflow_status": null,
+            "blast_score": 4.5,
+            "match_confidence_tier": "osv_range",
+            "severity_source": "advisory:PYSEC-2026-2151",
+            "severity_basis": "advisory",
+            "cve_ids": [
+              "CVE-2026-27205"
+            ],
+            "cwe_ids": [
+              "CWE-524"
+            ],
+            "exposure_path": {
+              "id": "finding:cve-2026-27205:pypi:flask:0.12.2",
+              "rank": 9,
+              "label": "flask@0.12.2 -> CVE-2026-27205",
+              "summary": "Client-side vulnerability (CWE-524) affects end-user browsers. Does not expose server-side credentials or tools.",
+              "riskScore": 4.5,
+              "severity": "medium",
+              "source": "pkg:pypi:flask@0.12.2",
+              "target": "vuln:CVE-2026-27205",
+              "hops": [
+                "pkg:pypi:flask@0.12.2",
+                "vuln:CVE-2026-27205"
+              ],
+              "relationships": [
+                {
+                  "id": "pkg:pypi:flask@0.12.2->vulnerable_to->vuln:CVE-2026-27205",
+                  "type": "vulnerable_to",
+                  "source": "pkg:pypi:flask@0.12.2",
+                  "target": "vuln:CVE-2026-27205"
+                }
+              ],
+              "nodeIds": [
+                "pkg:pypi:flask@0.12.2",
+                "vuln:CVE-2026-27205"
+              ],
+              "nodeLabels": {
+                "agent:cfg-fb900cf94043:project%3Asample-app": "project:sample-app",
+                "server:cfg-fb900cf94043:project%3Asample-app:0380986a-0fdc-59a9-b147-177c1e4e28df": "sample-app",
+                "vuln:CVE-2026-27205": "CVE-2026-27205"
+              },
+              "edgeIds": [
+                "pkg:pypi:flask@0.12.2->vulnerable_to->vuln:CVE-2026-27205"
+              ],
+              "findings": [
+                "CVE-2026-27205"
+              ],
+              "affectedAgents": [
+                "project:sample-app"
+              ],
+              "affectedServers": [
+                "sample-app"
+              ],
+              "reachableTools": [],
+              "exposedCredentials": [],
+              "dependencyContext": {
+                "package": "flask",
+                "version": "0.12.2",
+                "ecosystem": "pypi",
+                "direct": true,
+                "dependencyDepth": 0,
+                "reachabilityEvidence": "declaration_only"
+              },
+              "fix": "Upgrade flask to 3.1.3",
+              "evidence": [
+                "1 affected agent(s)",
+                "1 affected server(s)",
+                "EPSS 0.0040"
+              ],
+              "suppressed": false,
+              "provenance": {
+                "source": "blast_radius_output",
+                "graphPersistence": false
+              }
+            },
+            "exposure_chain": "flask@0.12.2 \u2192 CVE-2026-27205",
+            "epss_score": 0.00405,
+            "is_kev": false,
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+            "attack_vector": "network",
+            "attack_complexity": "low",
+            "privileges_required": "none",
+            "user_interaction": "required",
+            "network_exploitable": true,
+            "exploit_likelihood": "theoretical",
+            "exposed_credentials": [],
+            "impact_category": "client-side",
+            "attack_vector_summary": "Client-side vulnerability (CWE-524) affects end-user browsers. Does not expose server-side credentials or tools.",
+            "reachability": "unknown",
+            "symbol_reachability": "",
+            "reachable_affected_symbols": [],
+            "symbol_reachability_reason": "",
+            "runtime_dependency_chain": [],
+            "affected_servers": [
+              "sample-app"
+            ],
+            "affected_agents": [
+              "project:sample-app"
+            ],
+            "exposed_tools": [],
+            "ai_risk_context": "Client-side vulnerability (CWE-524) affects end-user browsers. Does not expose server-side credentials or tools.",
+            "ai_summary": null,
+            "suppressed": false,
+            "is_malicious": false,
+            "malicious_reason": null,
+            "fixed_version": "3.1.3",
+            "package_discovery_provenance": {
+              "source_type": "unknown",
+              "version_source": "detected",
+              "resolved_from_registry": false
+            },
+            "package_version_provenance": {
+              "declared_name": "flask",
+              "resolved_version": "0.12.2",
+              "version_source": "unknown",
+              "confidence": "unknown",
+              "resolved_from_registry": false,
+              "evidence": [
+                {
+                  "type": "manifest"
+                }
+              ]
+            },
+            "agent_discovery_provenance": [
+              {
+                "source_type": "local_discovery",
+                "observed_via": [
+                  "local_discovery"
+                ],
+                "source": "project",
+                "confidence": "medium"
+              }
+            ],
+            "owasp_mcp_tags": [
+              "MCP04"
+            ],
+            "owasp_agentic_tags": [
+              "ASI04"
+            ],
+            "nist_ai_rmf_tags": [
+              "GOVERN-6.1",
+              "MANAGE-1.3",
+              "MAP-4.1"
+            ],
+            "nist_csf_tags": [
+              "GV.SC-05",
+              "GV.SC-07",
+              "RS.AN-03"
+            ],
+            "nist_800_53_tags": [
+              "CM-6",
+              "SI-2",
+              "SR-3"
+            ],
+            "fedramp_tags": [
+              "FedRAMP-CM-6",
+              "FedRAMP-SI-2",
+              "FedRAMP-SR-3"
+            ],
+            "eu_ai_act_tags": [
+              "ART-15",
+              "ART-17",
+              "ART-9"
+            ],
+            "iso_27001_tags": [
+              "A.5.19",
+              "A.5.21",
+              "A.8.28",
+              "A.8.8"
+            ],
+            "soc2_tags": [
+              "CC8.1",
+              "CC9.1",
+              "CC9.2"
+            ],
+            "cis_tags": [
+              "CIS-07.4"
+            ]
+          },
+          "taxa": [
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 1
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 2
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 3
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 4
+              }
+            },
+            {
+              "index": 0,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 5
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 4,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 11,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 14,
+              "toolComponent": {
+                "index": 6
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 2,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 3,
+              "toolComponent": {
+                "index": 7
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 8
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 9
+              }
+            },
+            {
+              "index": 1,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 5,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "index": 7,
+              "toolComponent": {
+                "index": 10
+              }
+            },
+            {
+              "id": "524",
+              "guid": "af4b3d15-1393-57c0-9d06-10c9522cf821",
+              "toolComponent": {
+                "name": "CWE",
+                "guid": "ec480a2c-8267-5d90-affc-401687cd64b0"
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "scan_outcome": "complete",
+        "posture_grade": "C",
+        "posture_grade_label": "C",
+        "exposure_path_count": 9,
+        "total_possibly_affected": 0,
+        "mcp_audit_coverage": [
+          {
+            "server_name": "filesystem",
+            "server_identity": "bdf6f07e-2531-529b-8656-7a015b44064d",
+            "server_canonical_id": "bdf6f07e-2531-529b-8656-7a015b44064d",
+            "agent_name": "project:sample-app",
+            "tools": {
+              "discovered": 0,
+              "inspected": 0,
+              "status": "configuration_only",
+              "reason": "Only discovered configuration descriptors were inspected. Live listing was not collected."
+            },
+            "resources": {
+              "discovered": 0,
+              "inspected": 0,
+              "status": "configuration_only",
+              "reason": "Only discovered configuration descriptors were inspected. Live listing was not collected."
+            },
+            "prompts": {
+              "discovered": 0,
+              "inspected": 0,
+              "status": "configuration_only",
+              "reason": "Only discovered configuration descriptors were inspected. Live listing was not collected."
+            },
+            "resource_content": {
+              "status": "not_inspected",
+              "reason": "General resource-body injection inspection was not performed."
+            },
+            "rendered_prompts": {
+              "status": "not_inspected",
+              "reason": "Audit does not render prompts."
+            },
+            "authorization_bypass": {
+              "status": "not_assessed",
+              "reason": "Authentication checks inspect configuration only."
+            },
+            "permission_scope": {
+              "status": "not_assessed",
+              "basis": "agent_type_heuristic",
+              "expected_capabilities": null,
+              "reason": "Missing tool descriptors or expected capability profile."
+            }
+          }
+        ]
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "automationDetails": {
+        "id": "agent-bom/c3ffca26-61dc-53f6-9523-26e33e4a0f11"
+      },
+      "taxonomies": [
+        {
+          "name": "owasp-llm-top10",
+          "fullName": "OWASP Top 10 for Large Language Model Applications",
+          "informationUri": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "LLM02",
+              "name": "LLM02"
+            },
+            {
+              "id": "LLM05",
+              "name": "LLM05"
+            },
+            {
+              "id": "LLM10",
+              "name": "LLM10"
+            }
+          ]
+        },
+        {
+          "name": "nist-ai-rmf",
+          "fullName": "NIST AI Risk Management Framework",
+          "informationUri": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "GOVERN-6.1",
+              "name": "GOVERN-6.1"
+            },
+            {
+              "id": "MANAGE-1.3",
+              "name": "MANAGE-1.3"
+            },
+            {
+              "id": "MAP-4.1",
+              "name": "MAP-4.1"
+            }
+          ]
+        },
+        {
+          "name": "owasp-mcp",
+          "fullName": "OWASP MCP Security",
+          "informationUri": "https://owasp.org/",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "MCP04",
+              "name": "MCP04"
+            }
+          ]
+        },
+        {
+          "name": "owasp-agentic",
+          "fullName": "OWASP Agentic AI Security",
+          "informationUri": "https://owasp.org/",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "ASI04",
+              "name": "ASI04"
+            }
+          ]
+        },
+        {
+          "name": "eu-ai-act",
+          "fullName": "EU AI Act",
+          "informationUri": "https://artificialintelligenceact.eu/",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "ART-15",
+              "name": "ART-15"
+            },
+            {
+              "id": "ART-17",
+              "name": "ART-17"
+            },
+            {
+              "id": "ART-9",
+              "name": "ART-9"
+            }
+          ]
+        },
+        {
+          "name": "nist-csf",
+          "fullName": "NIST Cybersecurity Framework",
+          "informationUri": "https://www.nist.gov/cyberframework",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "GV.SC-05",
+              "name": "GV.SC-05"
+            },
+            {
+              "id": "GV.SC-07",
+              "name": "GV.SC-07"
+            },
+            {
+              "id": "ID.RA-05",
+              "name": "ID.RA-05"
+            },
+            {
+              "id": "PR.AA-01",
+              "name": "PR.AA-01"
+            },
+            {
+              "id": "PR.DS-01",
+              "name": "PR.DS-01"
+            },
+            {
+              "id": "RS.AN-03",
+              "name": "RS.AN-03"
+            }
+          ]
+        },
+        {
+          "name": "iso-27001",
+          "fullName": "ISO/IEC 27001",
+          "informationUri": "https://www.iso.org/standard/27001",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "A.5.10",
+              "name": "A.5.10"
+            },
+            {
+              "id": "A.5.15",
+              "name": "A.5.15"
+            },
+            {
+              "id": "A.5.19",
+              "name": "A.5.19"
+            },
+            {
+              "id": "A.5.20",
+              "name": "A.5.20"
+            },
+            {
+              "id": "A.5.21",
+              "name": "A.5.21"
+            },
+            {
+              "id": "A.5.33",
+              "name": "A.5.33"
+            },
+            {
+              "id": "A.8.16",
+              "name": "A.8.16"
+            },
+            {
+              "id": "A.8.18",
+              "name": "A.8.18"
+            },
+            {
+              "id": "A.8.19",
+              "name": "A.8.19"
+            },
+            {
+              "id": "A.8.20",
+              "name": "A.8.20"
+            },
+            {
+              "id": "A.8.26",
+              "name": "A.8.26"
+            },
+            {
+              "id": "A.8.28",
+              "name": "A.8.28"
+            },
+            {
+              "id": "A.8.3",
+              "name": "A.8.3"
+            },
+            {
+              "id": "A.8.4",
+              "name": "A.8.4"
+            },
+            {
+              "id": "A.8.8",
+              "name": "A.8.8"
+            }
+          ]
+        },
+        {
+          "name": "soc2",
+          "fullName": "SOC 2 Trust Services Criteria",
+          "informationUri": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "CC6.1",
+              "name": "CC6.1"
+            },
+            {
+              "id": "CC8.1",
+              "name": "CC8.1"
+            },
+            {
+              "id": "CC9.1",
+              "name": "CC9.1"
+            },
+            {
+              "id": "CC9.2",
+              "name": "CC9.2"
+            }
+          ]
+        },
+        {
+          "name": "cis-controls",
+          "fullName": "CIS Controls",
+          "informationUri": "https://www.cisecurity.org/controls",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "CIS-02.3",
+              "name": "CIS-02.3"
+            },
+            {
+              "id": "CIS-07.4",
+              "name": "CIS-07.4"
+            },
+            {
+              "id": "CIS-16.12",
+              "name": "CIS-16.12"
+            }
+          ]
+        },
+        {
+          "name": "nist-800-53",
+          "fullName": "NIST SP 800-53",
+          "informationUri": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "AC-3",
+              "name": "AC-3"
+            },
+            {
+              "id": "CM-6",
+              "name": "CM-6"
+            },
+            {
+              "id": "CM-7",
+              "name": "CM-7"
+            },
+            {
+              "id": "SC-28",
+              "name": "SC-28"
+            },
+            {
+              "id": "SI-10",
+              "name": "SI-10"
+            },
+            {
+              "id": "SI-2",
+              "name": "SI-2"
+            },
+            {
+              "id": "SI-4",
+              "name": "SI-4"
+            },
+            {
+              "id": "SR-3",
+              "name": "SR-3"
+            }
+          ]
+        },
+        {
+          "name": "fedramp",
+          "fullName": "FedRAMP",
+          "informationUri": "https://www.fedramp.gov/",
+          "properties": {
+            "agent-bom:mappingProvenance": "vendor-asserted",
+            "agent-bom:mappingProvenanceNote": "Finding-to-control mappings are agent-bom's own asserted judgment of which control a finding evidences, not an authority-published crosswalk."
+          },
+          "taxa": [
+            {
+              "id": "FedRAMP-AC-3",
+              "name": "FedRAMP-AC-3"
+            },
+            {
+              "id": "FedRAMP-CM-6",
+              "name": "FedRAMP-CM-6"
+            },
+            {
+              "id": "FedRAMP-CM-7",
+              "name": "FedRAMP-CM-7"
+            },
+            {
+              "id": "FedRAMP-SC-28",
+              "name": "FedRAMP-SC-28"
+            },
+            {
+              "id": "FedRAMP-SI-10",
+              "name": "FedRAMP-SI-10"
+            },
+            {
+              "id": "FedRAMP-SI-2",
+              "name": "FedRAMP-SI-2"
+            },
+            {
+              "id": "FedRAMP-SI-4",
+              "name": "FedRAMP-SI-4"
+            },
+            {
+              "id": "FedRAMP-SR-3",
+              "name": "FedRAMP-SR-3"
+            }
+          ]
+        },
+        {
+          "name": "CWE",
+          "guid": "ec480a2c-8267-5d90-affc-401687cd64b0",
+          "fullName": "Common Weakness Enumeration",
+          "informationUri": "https://cwe.mitre.org/",
+          "organization": "MITRE",
+          "isComprehensive": false,
+          "taxa": [
+            {
+              "id": "20",
+              "guid": "a8767382-b324-515a-8cc2-49d45d457389",
+              "name": "CWE-20",
+              "helpUri": "https://cwe.mitre.org/data/definitions/20.html"
+            },
+            {
+              "id": "200",
+              "guid": "1933dd41-67fb-52f2-aced-b13ded2125b5",
+              "name": "CWE-200",
+              "helpUri": "https://cwe.mitre.org/data/definitions/200.html"
+            },
+            {
+              "id": "377",
+              "guid": "e38a871c-f8b7-5fb6-b43f-d8efae8f665e",
+              "name": "CWE-377",
+              "helpUri": "https://cwe.mitre.org/data/definitions/377.html"
+            },
+            {
+              "id": "400",
+              "guid": "1ff4ea35-d014-53e1-bb2b-dc340ef111ac",
+              "name": "CWE-400",
+              "helpUri": "https://cwe.mitre.org/data/definitions/400.html"
+            },
+            {
+              "id": "522",
+              "guid": "97c1f8ee-4269-593e-bdd9-0bee429a6f9c",
+              "name": "CWE-522",
+              "helpUri": "https://cwe.mitre.org/data/definitions/522.html"
+            },
+            {
+              "id": "524",
+              "guid": "af4b3d15-1393-57c0-9d06-10c9522cf821",
+              "name": "CWE-524",
+              "helpUri": "https://cwe.mitre.org/data/definitions/524.html"
+            },
+            {
+              "id": "539",
+              "guid": "3bd31ac8-83e1-5b4c-b6c3-ba68c85dca5d",
+              "name": "CWE-539",
+              "helpUri": "https://cwe.mitre.org/data/definitions/539.html"
+            },
+            {
+              "id": "670",
+              "guid": "6216830e-97b4-528e-a4d3-c24c3545a91a",
+              "name": "CWE-670",
+              "helpUri": "https://cwe.mitre.org/data/definitions/670.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

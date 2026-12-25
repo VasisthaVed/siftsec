@@ -44,14 +44,26 @@ pub fn severity_rank(sev: &str) -> u8 {
     }
 }
 
+const ADVISORY_ID_PREFIXES: [&str; 10] = [
+    "CVE-", "GHSA-", "PYSEC-", "OSV-", "RUSTSEC-", "DSA-", "USN-", "GO-", "SNYK-", "BIT-",
+];
+
+/// Advisory ids win over CWE so tools that attach CWE still merge on the CVE.
+fn rule_or_cwe(f: &NormalizedFinding) -> &str {
+    let upper = f.rule_id.to_ascii_uppercase();
+    if ADVISORY_ID_PREFIXES.iter().any(|p| upper.starts_with(p)) {
+        return &f.rule_id;
+    }
+    f.evidence
+        .get("cwe")
+        .map(String::as_str)
+        .unwrap_or(&f.rule_id)
+}
+
 /// Deterministic merge key: `sha256(component_hash | rule_or_cwe | location)`.
 pub fn compute_merge_key(f: &NormalizedFinding) -> String {
     let comp = f.component_hash.as_deref().unwrap_or(&f.asset_id);
-    let rule_or_cwe = f
-        .evidence
-        .get("cwe")
-        .map(String::as_str)
-        .unwrap_or(&f.rule_id);
+    let rule_or_cwe = rule_or_cwe(f);
     let mut hasher = Sha256::new();
     hasher.update(comp.as_bytes());
     hasher.update(b"|");
@@ -204,6 +216,33 @@ mod tests {
         let out = deduplicate(vec![low, crit]);
         assert_eq!(out[0].severity, "CRITICAL");
         assert_eq!(out[1].severity, "LOW");
+    }
+
+    #[test]
+    fn advisory_id_wins_over_cwe_in_merge_key() {
+        let mut trivy = sample_finding("trivy", "requirements.txt", "req");
+        trivy.component_hash = None;
+        trivy.location = "requirements.txt".to_string();
+        trivy.rule_id = "CVE-2018-18074".to_string();
+
+        let mut agent_bom = trivy.clone();
+        agent_bom.source_tool = "agent-bom".to_string();
+        agent_bom.sources = vec!["agent-bom".to_string()];
+        agent_bom
+            .evidence
+            .insert("cwe".to_string(), "CWE-522".to_string());
+
+        let mut other = trivy.clone();
+        other.rule_id = "CVE-2024-0001".to_string();
+        other
+            .evidence
+            .insert("cwe".to_string(), "CWE-522".to_string());
+
+        assert_eq!(compute_merge_key(&trivy), compute_merge_key(&agent_bom));
+        assert_ne!(compute_merge_key(&trivy), compute_merge_key(&other));
+        let merged = deduplicate(vec![trivy, agent_bom]);
+        assert_eq!(merged.len(), 1);
+        assert_eq!(merged[0].sources, vec!["trivy", "agent-bom"]);
     }
 
     #[test]

@@ -36,9 +36,12 @@ def test_three_tools_one_server() -> None:
             "sources": ["modelaudit"],
         }
     )
+    # Advisory ids (CVE-*) key on the advisory id, so align on a non-advisory
+    # rule id to exercise the CWE-based cross-tool merge path here.
     f_trivy = trivy_findings[0].model_copy(
         update={
             "source_tool": "trivy",
+            "rule_id": "TRIVY-MCP-502",
             "asset_id": "arn:aws:ecs:us-east-1:123456789012:service/mcp-fs",
             "asset_kind": "mcp_server",
             "component_hash": shared_hash,
