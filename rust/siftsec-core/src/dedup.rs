@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-use rustc_hash::FxHashMap;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashMap};
@@ -74,7 +73,6 @@ pub fn compute_merge_key(f: &NormalizedFinding) -> String {
 /// untrusted SARIF input (ADR-026). `FxHashMap` is restricted strictly to internal `u32` IDs.
 pub struct FindingIndex {
     buckets: HashMap<String, Vec<NormalizedFinding>>,
-    node_map: FxHashMap<u32, usize>,
 }
 
 impl Default for FindingIndex {
@@ -87,20 +85,19 @@ impl FindingIndex {
     pub fn new() -> Self {
         Self {
             buckets: HashMap::new(),
-            node_map: FxHashMap::default(),
         }
     }
 
     pub fn insert(&mut self, finding: NormalizedFinding) {
         let key = compute_merge_key(&finding);
-        let idx = self.buckets.len() as u32;
         self.buckets.entry(key).or_default().push(finding);
-        self.node_map.entry(idx).or_insert(idx as usize);
     }
 
     pub fn into_merged(self) -> Vec<NormalizedFinding> {
-        let mut merged = Vec::with_capacity(self.buckets.len());
-        for (_key, group) in self.buckets {
+        // Retain the bucket merge key for the final tie-break: `HashMap`
+        // iteration order is randomized, so it must never decide output order.
+        let mut merged: Vec<(String, NormalizedFinding)> = Vec::with_capacity(self.buckets.len());
+        for (key, group) in self.buckets {
             if let Some(first) = group.first().cloned() {
                 let mut acc = first;
                 if acc.sources.is_empty() {
@@ -128,17 +125,27 @@ impl FindingIndex {
                         acc.evidence.entry(k).or_insert(v);
                     }
                 }
-                merged.push(acc);
+                merged.push((key, acc));
             }
         }
-        // Deterministic output order: (severity_rank DESC, rule_id ASC, asset_id ASC)
-        merged.sort_by(|a, b| {
+        // Deterministic output order: (severity_rank DESC, rule_id ASC,
+        // asset_id ASC, merge_key ASC, location ASC, component_hash ASC,
+        // asset_kind ASC, source_tool ASC, message ASC). The merge key is
+        // unique per bucket, so ties are fully broken without relying on
+        // `HashMap` iteration order.
+        merged.sort_by(|(a_key, a), (b_key, b)| {
             severity_rank(&b.severity)
                 .cmp(&severity_rank(&a.severity))
                 .then_with(|| a.rule_id.cmp(&b.rule_id))
                 .then_with(|| a.asset_id.cmp(&b.asset_id))
+                .then_with(|| a_key.cmp(b_key))
+                .then_with(|| a.location.cmp(&b.location))
+                .then_with(|| a.component_hash.cmp(&b.component_hash))
+                .then_with(|| a.asset_kind.cmp(&b.asset_kind))
+                .then_with(|| a.source_tool.cmp(&b.source_tool))
+                .then_with(|| a.message.cmp(&b.message))
         });
-        merged
+        merged.into_iter().map(|(_, f)| f).collect()
     }
 }
 
@@ -197,6 +204,24 @@ mod tests {
         let out = deduplicate(vec![low, crit]);
         assert_eq!(out[0].severity, "CRITICAL");
         assert_eq!(out[1].severity, "LOW");
+    }
+
+    #[test]
+    fn output_order_independent_of_input_order_on_ties() {
+        // Same severity/rule/asset ties must be broken by merge key /
+        // location / component_hash, not by HashMap iteration order.
+        let mk = |location: &str, hash: &str| NormalizedFinding {
+            location: location.to_string(),
+            component_hash: Some(hash.to_string()),
+            ..sample_finding("trivy", "srv-x", hash)
+        };
+        let a = mk("a.json", "hash-a");
+        let b = mk("b.json", "hash-b");
+        let c = mk("c.json", "hash-c");
+        let forward = deduplicate(vec![a.clone(), b.clone(), c.clone()]);
+        let reversed = deduplicate(vec![c, b, a]);
+        assert_eq!(forward, reversed);
+        assert_eq!(forward.len(), 3);
     }
 
     #[test]

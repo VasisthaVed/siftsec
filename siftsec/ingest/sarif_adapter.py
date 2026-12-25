@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 """Bounded SARIF 2.1.0 ingest adapter for ModelAudit, Trivy, Semgrep, agent-bom, MCPiranha."""
 
+import re
 from typing import Any
 
 from siftsec._core_loader import parse_json_bounded
 from siftsec.engine.models import Severity
-from siftsec.ingest.models import NormalizedFinding
+from siftsec.ingest.models import AssetKind, NormalizedFinding
 
 _SARIF_LEVEL_MAP: dict[str, Severity] = {
     "error": Severity.HIGH,
@@ -15,7 +16,62 @@ _SARIF_LEVEL_MAP: dict[str, Severity] = {
 }
 
 
-def _infer_asset_kind(tool_name: str, uri: str) -> str:
+_CWE_RE = re.compile(r"cwe[-_:\s]*(\d+)", re.IGNORECASE)
+
+
+def _cwe_from_value(value: Any) -> str | None:
+    """Extract a canonical ``CWE-<n>`` id from a SARIF property/tag value, if any."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return f"CWE-{value}" if value > 0 else None
+    if isinstance(value, float):
+        return f"CWE-{int(value)}" if value > 0 and value.is_integer() else None
+    if isinstance(value, str):
+        match = _CWE_RE.search(value)
+        return f"CWE-{int(match.group(1))}" if match else None
+    if isinstance(value, (list, tuple)):
+        for item in value:
+            found = _cwe_from_value(item)
+            if found is not None:
+                return found
+        return None
+    if isinstance(value, dict):
+        for item in value.values():
+            found = _cwe_from_value(item)
+            if found is not None:
+                return found
+        return None
+    return None
+
+
+def _extract_cwe(*candidates: Any) -> str | None:
+    for candidate in candidates:
+        found = _cwe_from_value(candidate)
+        if found is not None:
+            return found
+    return None
+
+
+def _security_severity(*prop_bags: Any) -> str | None:
+    """First valid ``security-severity`` score (0-10) across property bags, as a string."""
+    for bag in prop_bags:
+        if not isinstance(bag, dict):
+            continue
+        for key in ("security-severity", "security_severity"):
+            raw = bag.get(key)
+            if isinstance(raw, bool) or raw is None:
+                continue
+            try:
+                score = float(raw)
+            except (TypeError, ValueError):
+                continue
+            if 0.0 <= score <= 10.0:
+                return str(raw).strip() if isinstance(raw, str) else str(raw)
+    return None
+
+
+def _infer_asset_kind(tool_name: str, uri: str) -> AssetKind:
     low_tool = tool_name.lower()
     low_uri = uri.lower()
     if "modelaudit" in low_tool or low_uri.endswith(
@@ -53,10 +109,28 @@ def ingest_sarif_bytes(
     for run in runs:
         if not isinstance(run, dict):
             continue
-        driver = run.get("tool", {}).get("driver", {}) if isinstance(run.get("tool"), dict) else {}
+        tool_value = run.get("tool")
+        tool_obj: dict[str, Any] = tool_value if isinstance(tool_value, dict) else {}
+        driver_value = tool_obj.get("driver")
+        driver: dict[str, Any] = driver_value if isinstance(driver_value, dict) else {}
         tool_name = source_override or str(driver.get("name") or "unknown")
 
-        for result in run.get("results", []):
+        rules_value = driver.get("rules")
+        rules_raw: list[Any] = rules_value if isinstance(rules_value, list) else []
+        rules_list = [r for r in rules_raw if isinstance(r, dict)]
+        rules_by_id: dict[str, dict[str, Any]] = {}
+        for rule_entry in rules_list:
+            rid = rule_entry.get("id")
+            if isinstance(rid, str) and rid not in rules_by_id:
+                rules_by_id[rid] = rule_entry
+
+        results_raw = run.get("results")
+        if results_raw is None:
+            continue
+        if not isinstance(results_raw, list):
+            raise ValueError("SARIF run 'results' must be a list")
+
+        for result in results_raw:
             if not isinstance(result, dict):
                 continue
             rule_id = str(result.get("ruleId") or "UNKNOWN")
@@ -84,16 +158,62 @@ def ingest_sarif_bytes(
             asset_id = str(props.get("asset_id") or uri or rule_id)
             kind = _infer_asset_kind(tool_name, uri)
 
+            # Resolve the reportingDescriptor for this result (ruleIndex wins, then ruleId).
+            rule: dict[str, Any] = {}
+            rule_index = result.get("ruleIndex")
+            if (
+                isinstance(rule_index, int)
+                and not isinstance(rule_index, bool)
+                and 0 <= rule_index < len(rules_list)
+            ):
+                rule = rules_list[rule_index]
+            elif rule_id in rules_by_id:
+                rule = rules_by_id[rule_id]
+            rule_props: dict[str, Any] = (
+                rule.get("properties", {}) if isinstance(rule.get("properties"), dict) else {}
+            )
+
+            evidence: dict[str, str] = {}
+            cwe = _extract_cwe(
+                props.get("cwe"),
+                props.get("CWE"),
+                props.get("tags"),
+                rule_props.get("cwe"),
+                rule_props.get("CWE"),
+                rule_props.get("tags"),
+                rule.get("tags"),
+            )
+            if cwe is not None:
+                evidence["cwe"] = cwe
+            security_severity = _security_severity(props, rule_props)
+            if security_severity is not None:
+                evidence["security_severity"] = security_severity
+            for fp_key, evidence_key in (
+                ("partialFingerprints", "partial_fingerprint"),
+                ("fingerprints", "fingerprint"),
+            ):
+                fingerprints = result.get(fp_key)
+                if isinstance(fingerprints, dict) and fingerprints:
+                    chosen_key = (
+                        "primaryLocationLineHash"
+                        if "primaryLocationLineHash" in fingerprints
+                        else sorted(fingerprints)[0]
+                    )
+                    fp_value = fingerprints.get(chosen_key)
+                    if fp_value is not None:
+                        evidence[evidence_key] = str(fp_value)
+
             normalized.append(
                 NormalizedFinding(
                     source_tool=tool_name,
                     rule_id=rule_id,
                     severity=sev,
                     asset_id=asset_id,
-                    asset_kind=kind,  # type: ignore[arg-type]
+                    asset_kind=kind,
                     component_hash=str(comp_hash) if comp_hash else None,
                     location=uri,
                     message=message,
+                    evidence=evidence,
                     sources=[tool_name],
                 )
             )

@@ -6,9 +6,10 @@ from datetime import date
 from fnmatch import fnmatch
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from siftsec.engine.models import Finding
+from siftsec.errors import AISPMError
 
 
 class SuppressionRule(BaseModel):
@@ -24,13 +25,84 @@ class SuppressionRule(BaseModel):
 
 
 def load_baseline_fingerprints(path: Path | None) -> set[str]:
-    """Load accepted finding fingerprints from a baseline JSON file."""
-    if path is None or not path.is_file():
+    """Load accepted finding fingerprints from a baseline JSON file.
+
+    ``path=None`` means no baseline was requested and yields an empty set. An
+    explicitly supplied path that is missing, unreadable, or malformed raises
+    ``AISPMError`` instead of being silently ignored.
+    """
+    if path is None:
         return set()
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if isinstance(data, dict) and isinstance(data.get("fingerprints"), list):
-        return {str(fp) for fp in data["fingerprints"]}
-    return set()
+    if not path.is_file():
+        raise AISPMError(f"Baseline file not found: {path}")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise AISPMError(f"Cannot read baseline file {path}: {exc}") from exc
+    except json.JSONDecodeError as exc:
+        raise AISPMError(f"Malformed baseline JSON in {path}: {exc}") from exc
+    raw: list[object]
+    if isinstance(data, dict):
+        listed = data.get("fingerprints")
+        if not isinstance(listed, list):
+            raise AISPMError(
+                f"Malformed baseline in {path}: expected an object with a 'fingerprints' list"
+            )
+        raw = listed
+    elif isinstance(data, list):
+        raw = data
+    else:
+        raise AISPMError(
+            f"Malformed baseline in {path}: expected an object with a 'fingerprints' list"
+        )
+    fingerprints: set[str] = set()
+    for fp in raw:
+        if not isinstance(fp, str):
+            raise AISPMError(f"Malformed baseline in {path}: fingerprints must be strings")
+        fingerprints.add(fp)
+    return fingerprints
+
+
+def load_suppressions(path: Path | None) -> list[SuppressionRule]:
+    """Load suppression rules from a JSON file of ``SuppressionRule`` objects.
+
+    ``path=None`` means no suppressions were requested and yields an empty
+    list. An explicitly supplied path that is missing, unreadable, malformed,
+    or fails ``SuppressionRule`` validation (including a missing ``expires``
+    date) raises ``AISPMError``. Expired rules are returned as-is; expiry is
+    enforced when suppressions are applied (expired rules re-surface).
+    """
+    if path is None:
+        return []
+    if not path.is_file():
+        raise AISPMError(f"Suppressions file not found: {path}")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise AISPMError(f"Cannot read suppressions file {path}: {exc}") from exc
+    except json.JSONDecodeError as exc:
+        raise AISPMError(f"Malformed suppressions JSON in {path}: {exc}") from exc
+    raw: list[object]
+    if isinstance(data, list):
+        raw = data
+    elif isinstance(data, dict):
+        listed = data.get("suppressions")
+        if not isinstance(listed, list):
+            raise AISPMError(
+                f"Malformed suppressions in {path}: expected a JSON list of suppression rules"
+            )
+        raw = listed
+    else:
+        raise AISPMError(
+            f"Malformed suppressions in {path}: expected a JSON list of suppression rules"
+        )
+    rules: list[SuppressionRule] = []
+    for index, item in enumerate(raw):
+        try:
+            rules.append(SuppressionRule.model_validate(item))
+        except ValidationError as exc:
+            raise AISPMError(f"Invalid suppression rule #{index} in {path}: {exc}") from exc
+    return rules
 
 
 def apply_suppressions(

@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from siftsec.errors import AISPMError
+
 
 @dataclass(frozen=True)
 class ScanDiffResult:
@@ -18,9 +20,21 @@ class ScanDiffResult:
 
 
 def _index_failed(path: Path) -> dict[str, dict[str, Any]]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise AISPMError(f"Cannot read report {path}: {exc}") from exc
+    except json.JSONDecodeError as exc:
+        raise AISPMError(f"Malformed JSON in report {path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise AISPMError(f"Malformed report {path}: expected a JSON object with 'findings'")
+    findings = data.get("findings", [])
+    if not isinstance(findings, list):
+        raise AISPMError(f"Malformed report {path}: 'findings' must be a list")
     out: dict[str, dict[str, Any]] = {}
-    for item in data.get("findings", []):
+    for item in findings:
+        if not isinstance(item, dict):
+            raise AISPMError(f"Malformed report {path}: each finding must be an object")
         if item.get("status") == "FAILED" and not item.get("suppressed", False):
             fp = str(item.get("fingerprint", ""))
             if fp:

@@ -28,7 +28,7 @@ class SARIFReporter:
             return "warning"
         return "note"
 
-    def export(self, findings: list[Finding]) -> str:
+    def export(self, findings: list[Finding], *, demo: bool = False) -> str:
         rules_map: dict[str, dict[str, object]] = {}
         results: list[dict[str, object]] = []
 
@@ -85,21 +85,24 @@ class SARIFReporter:
                 ]
             results.append(result_obj)
 
+        run: dict[str, object] = {
+            "tool": {
+                "driver": {
+                    "name": settings.app_name,
+                    "version": settings.app_version,
+                    "informationUri": "https://github.com/VasisthaVed/siftsec",
+                    "rules": list(rules_map.values()),
+                }
+            },
+            "results": results,
+        }
+        if demo:
+            # SARIF property bag: self-identifying demo marker so mock findings
+            # are never uploaded/shared as real scan evidence.
+            run["properties"] = {"demo": True}
         sarif_payload = {
             "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata05/os/schemas/sarif-schema-2.1.0.json",
             "version": "2.1.0",
-            "runs": [
-                {
-                    "tool": {
-                        "driver": {
-                            "name": settings.app_name,
-                            "version": settings.app_version,
-                            "informationUri": "https://github.com/VasisthaVed/siftsec",
-                            "rules": list(rules_map.values()),
-                        }
-                    },
-                    "results": results,
-                }
-            ],
+            "runs": [run],
         }
         return json.dumps(sarif_payload, indent=2)
