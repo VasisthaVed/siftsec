@@ -71,8 +71,8 @@ siftsec ingest \
 > `siftsec ingest --graph` exposes P0-P4 prioritization today. A standalone
 > `siftsec reach` command ships in v0.2.
 
-Requires Python 3.12+. Prebuilt wheels for linux-x86_64, linux-aarch64,
-macos-arm64, macos-x86_64, windows-x64 (`abi3-py312` - one wheel per platform
+Requires Python 3.12+. CI builds the `siftsec_core` `abi3-py312` extension
+wheel for linux-x86_64, macos-arm64, and windows-x64 (one wheel per platform
 covers Python 3.12+).
 
 ### GitHub Action
