@@ -11,6 +11,7 @@ from pathlib import Path
 
 import boto3
 import typer
+from botocore.exceptions import BotoCoreError
 from rich.console import Console
 
 # Trigger built-in rule auto-discovery (entry-point plugins stay deferred
@@ -56,6 +57,15 @@ app = typer.Typer(
 )
 err_console = Console(stderr=True)
 out_console = Console()
+
+
+def _print_machine_output(payload: str) -> None:
+    """Print JSON/SARIF payloads without Rich markup or highlighting.
+
+    Report payloads contain untrusted strings; Rich markup parsing could strip
+    text or raise on sequences such as ``[/]``, corrupting machine output.
+    """
+    out_console.print(payload, soft_wrap=True, markup=False, highlight=False)
 
 
 @app.callback()
@@ -347,17 +357,18 @@ def scan(
             started_at=started_at,
             finished_at=finished_at,
             tool_version=__version__,
+            demo=demo,
         )
 
         active_fmt = OutputFormat.sarif if sarif else fmt
         if sbom is SbomFormat.cyclonedx:
-            payload = AIBOMReporter().export_cyclonedx(resources)
+            payload = AIBOMReporter().export_cyclonedx(resources, demo=demo)
         elif sbom is SbomFormat.spdx:
-            payload = AIBOMReporter().export_spdx(resources)
+            payload = AIBOMReporter().export_spdx(resources, demo=demo)
         elif active_fmt is OutputFormat.json:
             payload = JSONReporter().export(summary)
         elif active_fmt is OutputFormat.sarif:
-            payload = SARIFReporter().export(findings)
+            payload = SARIFReporter().export(findings, demo=demo)
         elif active_fmt is OutputFormat.markdown:
             payload = MarkdownReporter().export(summary)
         else:
@@ -369,7 +380,7 @@ def scan(
             atomic_write_secure(output, out_text, force=force)
             err_console.print(f"[green]Report saved to {output}[/]")
         elif payload:
-            out_console.print(payload, soft_wrap=True)
+            _print_machine_output(payload)
 
         code = exit_code(
             findings,
@@ -421,7 +432,7 @@ def doctor(
         out_console.print(
             f" • AWS Identity: [green]{identity.arn}[/] (partition={identity.partition})"
         )
-    except AISPMError as exc:
+    except (AISPMError, BotoCoreError) as exc:
         out_console.print(f" • AWS Identity: [yellow]Not configured ({exc})[/]")
         err_console.print(
             "[red]error:[/] AWS is not configured; doctor exits nonzero "
@@ -501,6 +512,7 @@ def baseline_create(
         payload = json.dumps(
             {
                 "version": 1,
+                "demo": demo,
                 "generated_at": datetime.now(UTC).isoformat(),
                 "fingerprints": fingerprints,
             },
@@ -598,7 +610,7 @@ def diff_cmd(
             "fixed": res.fixed,
             "changed_severity": res.changed_severity,
         }
-        out_console.print(json.dumps(payload, indent=2), soft_wrap=True)
+        _print_machine_output(json.dumps(payload, indent=2))
         if fail_on_new and res.added:
             raise typer.Exit(code=1)
     except AISPMError as exc:
@@ -716,7 +728,7 @@ def report_compliance(
             "DEMO/MOCK DATA ONLY: controls below were evaluated against mock "
             "resources and are not real compliance evidence."
         )
-    out_console.print(json.dumps(payload, indent=2), soft_wrap=True)
+    _print_machine_output(json.dumps(payload, indent=2))
 
 
 @app.command("plugins")

@@ -49,9 +49,20 @@ class MarkdownReporter:
         lines: list[str] = [
             "## 🛡️ Siftsec SIFTSEC Report",
             "",
-            f"**Posture Score:** `{score_str}` | **Passed:** {passed_n} | **Failed:** {len(failed)} | **Errors:** {error_n}",
-            "",
         ]
+        if summary.demo:
+            lines.extend(
+                [
+                    "> **DEMO DATA ONLY** - mocked resources; not a real security assessment.",
+                    "",
+                ]
+            )
+        lines.extend(
+            [
+                f"**Posture Score:** `{score_str}` | **Passed:** {passed_n} | **Failed:** {len(failed)} | **Errors:** {error_n}",
+                "",
+            ]
+        )
 
         if failed:
             lines.extend(

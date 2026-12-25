@@ -220,14 +220,22 @@ def test_registry_disables_entry_point_plugins(monkeypatch: pytest.MonkeyPatch) 
         def evaluate(self, resource: object) -> Finding:
             raise NotImplementedError
 
+    class _BrokenEntryPoint:
+        name = "broken-plugin"
+
+        def load(self) -> BaseRule:
+            raise RuntimeError("broken plugin must not wedge discovery")
+
     class _FakeEntryPoint:
+        name = "test-plugin"
+
         def load(self) -> BaseRule:
             return _PluginRule()
 
     monkeypatch.setattr(
         registry_module,
         "entry_points",
-        lambda group="siftsec.rules": [_FakeEntryPoint()],
+        lambda group="siftsec.rules": [_BrokenEntryPoint(), _FakeEntryPoint()],
     )
     monkeypatch.delenv("SIFTSEC_NO_PLUGINS", raising=False)
 
@@ -264,3 +272,71 @@ def test_markdown_fence_outgrows_embedded_backticks() -> None:
     )
     md = MarkdownReporter().export(summary)
     assert "`````text" in md
+
+
+def test_demo_outputs_are_self_identifying(tmp_path: Path) -> None:
+    out_json = tmp_path / "demo.json"
+    res = runner.invoke(app, ["scan", "--demo", "--format", "json", "--output", str(out_json)])
+    assert res.exit_code in (0, 1), res.output
+    assert json.loads(out_json.read_text(encoding="utf-8"))["demo"] is True
+
+    out_sarif = tmp_path / "demo.sarif"
+    res = runner.invoke(app, ["scan", "--demo", "--format", "sarif", "--output", str(out_sarif)])
+    assert res.exit_code in (0, 1), res.output
+    sarif = json.loads(out_sarif.read_text(encoding="utf-8"))
+    assert sarif["runs"][0]["properties"]["demo"] is True
+
+    out_md = tmp_path / "demo.md"
+    res = runner.invoke(app, ["scan", "--demo", "--format", "markdown", "--output", str(out_md)])
+    assert res.exit_code in (0, 1), res.output
+    assert "DEMO DATA ONLY" in out_md.read_text(encoding="utf-8")
+
+    baseline = tmp_path / "baseline.json"
+    res = runner.invoke(app, ["baseline-create", "--demo", "--output", str(baseline)])
+    assert res.exit_code == 0, res.output
+    assert json.loads(baseline.read_text(encoding="utf-8"))["demo"] is True
+
+    cdx = tmp_path / "demo.cdx.json"
+    res = runner.invoke(app, ["scan", "--demo", "--sbom", "cyclonedx", "--output", str(cdx)])
+    assert res.exit_code in (0, 1), res.output
+    cdx_props = json.loads(cdx.read_text(encoding="utf-8"))["metadata"]["properties"]
+    assert {"name": "siftsec:demo", "value": "true"} in cdx_props
+
+    spdx = tmp_path / "demo.spdx.json"
+    res = runner.invoke(app, ["scan", "--demo", "--sbom", "spdx", "--output", str(spdx)])
+    assert res.exit_code in (0, 1), res.output
+    assert "DEMO/MOCK DATA ONLY" in json.loads(spdx.read_text(encoding="utf-8"))["comment"]
+
+
+def test_real_local_scan_is_not_marked_demo(tmp_path: Path) -> None:
+    res = runner.invoke(app, ["scan", "--local", "--path", str(tmp_path), "--format", "json"])
+    assert res.exit_code == 0, res.output
+    assert json.loads(res.stdout)["demo"] is False
+
+    res_sarif = runner.invoke(
+        app, ["scan", "--local", "--path", str(tmp_path), "--format", "sarif"]
+    )
+    assert res_sarif.exit_code == 0, res_sarif.output
+    sarif = json.loads(res_sarif.stdout)
+    assert "properties" not in sarif["runs"][0]
+
+
+def test_machine_output_is_not_parsed_as_rich_markup() -> None:
+    from siftsec.cli import _print_machine_output, out_console
+
+    payload = json.dumps({"message": "[/] [bold] <tag> [red]untrusted"})
+    with out_console.capture() as capture:
+        _print_machine_output(payload)
+    assert "[/] [bold] <tag> [red]untrusted" in capture.get()
+
+
+def test_cli_doctor_handles_missing_aws_profile(monkeypatch: pytest.MonkeyPatch) -> None:
+    from botocore.exceptions import ProfileNotFound
+
+    def _missing_profile(*_args: object, **_kwargs: object) -> None:
+        raise ProfileNotFound(profile="does-not-exist")
+
+    monkeypatch.setattr("siftsec.cli.boto3.Session", _missing_profile)
+    res = runner.invoke(app, ["doctor", "--profile", "does-not-exist"])
+    assert res.exit_code == 1
+    assert "--skip-aws" in res.output

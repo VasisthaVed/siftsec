@@ -7,6 +7,9 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_id }} # yamllint disable-line rule:context-access
   cancel-in-progress: true
@@ -61,20 +64,3 @@ jobs:
 
       - name: Run full pytest suite (including Rust parity)
         run: uv run pytest --cov=siftsec --cov-report=term-missing -v
-
-      - name: Generate demo SARIF report
-        run: uv run siftsec scan --demo --output siftsec-demo.sarif || true
-
-      - name: Upload SARIF to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v4
-        if: always()
-        with:
-          sarif_file: siftsec-demo.sarif
-        continue-on-error: true
-
-      - name: Upload SARIF as workflow artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: siftsec-sarif
-          path: siftsec-demo.sarif
-          if-no-files-found: ignore

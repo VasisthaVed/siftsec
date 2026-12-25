@@ -26,6 +26,7 @@ class AIBOMReporter:
         resources: list[CloudResource],
         *,
         serial_number: str | None = None,
+        demo: bool = False,
     ) -> str:
         components: list[dict[str, Any]] = []
         services: list[dict[str, Any]] = []
@@ -80,23 +81,26 @@ class AIBOMReporter:
         for ref in sorted(mcp_refs):
             dependencies.append({"ref": ref, "dependsOn": []})
 
+        metadata: dict[str, Any] = {
+            "timestamp": datetime.now(UTC).isoformat(),
+            "tools": {
+                "components": [
+                    {
+                        "type": "application",
+                        "name": "siftsec",
+                        "version": __version__,
+                    }
+                ]
+            },
+        }
+        if demo:
+            metadata["properties"] = [{"name": "siftsec:demo", "value": "true"}]
         bom: dict[str, Any] = {
             "bomFormat": "CycloneDX",
             "specVersion": "1.7",
             "serialNumber": serial_number or f"urn:uuid:{uuid.uuid4()}",
             "version": 1,
-            "metadata": {
-                "timestamp": datetime.now(UTC).isoformat(),
-                "tools": {
-                    "components": [
-                        {
-                            "type": "application",
-                            "name": "siftsec",
-                            "version": __version__,
-                        }
-                    ]
-                },
-            },
+            "metadata": metadata,
             "components": components,
             "services": services,
             "dependencies": dependencies,
@@ -108,6 +112,7 @@ class AIBOMReporter:
         resources: list[CloudResource],
         *,
         namespace: str | None = None,
+        demo: bool = False,
     ) -> str:
         doc_ns = namespace or "https://siftsec.local/spdx/aibom"
         elements: list[dict[str, Any]] = []
@@ -129,9 +134,13 @@ class AIBOMReporter:
                 elem["verifiedUsing"] = [{"type": "Hash", "algorithm": "sha256", "hashValue": sha}]
             elements.append(elem)
 
-        doc = {
+        doc: dict[str, Any] = {
             "@context": "https://spdx.org/rdf/3.0.0/spdx-context.jsonld",
             "spdxVersion": "SPDX-3.0",
             "@graph": elements,
         }
+        if demo:
+            doc["comment"] = (
+                "DEMO/MOCK DATA ONLY - generated from mock resources; not a real AI-BOM"
+            )
         return json.dumps(doc, indent=2)

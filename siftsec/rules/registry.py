@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 import importlib
+import logging
 import os
 import pkgutil
 from collections.abc import Iterable
@@ -7,6 +8,8 @@ from importlib.metadata import entry_points
 from types import ModuleType
 
 from siftsec.rules.base import BaseRule
+
+logger = logging.getLogger("siftsec.rules.registry")
 
 #: Environment variable that disables entry-point plugin discovery before import.
 NO_PLUGINS_ENV_VAR = "SIFTSEC_NO_PLUGINS"
@@ -78,10 +81,18 @@ class RuleRegistry:
             return
         self._entry_points_discovered = True
         for ep in entry_points(group=group):
-            loaded = ep.load()
+            try:
+                loaded = ep.load()
+            except Exception:  # noqa: BLE001 - one broken plugin must not wedge the registry
+                logger.warning("Failed to load rule plugin %r; skipping", ep.name, exc_info=True)
+                continue
             if isinstance(loaded, BaseRule):
                 self.register(loaded)
                 self._plugin_rule_ids.add(loaded.rule_id)
+            else:
+                logger.warning(
+                    "Rule plugin %r did not resolve to a BaseRule instance; skipping", ep.name
+                )
 
     # -- registration / discovery ------------------------------------------
 

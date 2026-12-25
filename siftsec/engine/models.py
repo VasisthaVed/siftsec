@@ -161,4 +161,7 @@ class ScanSummary(BaseModel):
     started_at: datetime
     finished_at: datetime
     tool_version: str
+    # Self-identifying demo marker: mock/demo scans are never silently
+    # serialized as if they were real assessments.
+    demo: bool = False
     schema_version: str = "1.0"
