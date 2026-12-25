@@ -58,6 +58,7 @@ class BaseRule(ABC):
             owasp_llm=list(self.owasp_llm),
             nist_ai_rmf=list(self.nist_ai_rmf),
             region=resource.region,
+            scope=scope,
             fingerprint=fingerprint(self.rule_id, resource.arn, scope),
         )
 

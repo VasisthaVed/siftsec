@@ -13,7 +13,8 @@ import boto3
 import typer
 from rich.console import Console
 
-# Trigger dynamic rule auto-discovery
+# Trigger built-in rule auto-discovery (entry-point plugins stay deferred
+# until after CLI parsing so --no-plugins can disable them)
 import siftsec.rules  # noqa: F401
 from siftsec import __version__
 from siftsec.collectors.aws.client import AwsClientFactory, resolve_identity
@@ -31,7 +32,11 @@ from siftsec.engine.graph import evaluate_attack_paths
 from siftsec.engine.models import CloudResource, CoverageGap, ScanSummary, Severity, Status
 from siftsec.engine.runner import ScanRunner
 from siftsec.engine.scoring import exit_code, posture_score
-from siftsec.engine.suppressions import apply_suppressions, load_baseline_fingerprints
+from siftsec.engine.suppressions import (
+    apply_suppressions,
+    load_baseline_fingerprints,
+    load_suppressions,
+)
 from siftsec.errors import AISPMError
 from siftsec.reporters.aibom import AIBOMReporter
 from siftsec.reporters.console import ConsoleReporter
@@ -51,6 +56,23 @@ app = typer.Typer(
 )
 err_console = Console(stderr=True)
 out_console = Console()
+
+
+@app.callback()
+def _main_callback(
+    no_plugins: bool = typer.Option(
+        False,
+        "--no-plugins",
+        help="Disable external entry-point rule/collector plugins (also SIFTSEC_NO_PLUGINS=1)",
+    ),
+) -> None:
+    """Global CLI options, applied after parsing and before any command runs.
+
+    Entry-point plugin discovery is deferred in ``siftsec.rules`` until first
+    use, so setting the gate here (post-parse) reliably honours ``--no-plugins``
+    even though ``siftsec.rules`` was imported at module load.
+    """
+    registry.set_plugins_enabled(not no_plugins)
 
 
 class OutputFormat(StrEnum):
@@ -84,6 +106,41 @@ class _PreCollectedCollector(BaseCollector):
         return self._items
 
 
+def _known_services() -> set[str]:
+    """Services with at least one registered rule (incl. lazy plugin rules)."""
+    return {r.service.lower() for r in registry.get_rules()}
+
+
+def _parse_and_validate_services(services: str | None) -> list[str] | None:
+    """Parse ``--services`` and fail fast on unknown service names.
+
+    Returns the normalised (lowercase) service list, or ``None`` when the flag
+    was not supplied. Unknown names raise ``AISPMError`` (CLI exit 2) instead
+    of silently producing an empty successful scan.
+    """
+    if services is None:
+        return None
+    selected = [s.strip().lower() for s in services.split(",") if s.strip()]
+    if not selected:
+        raise AISPMError("--services was supplied but contained no service names")
+    known = _known_services()
+    unknown = sorted(set(selected) - known)
+    if unknown:
+        raise AISPMError(
+            f"Unknown --services value(s): {', '.join(unknown)}. "
+            f"Known services: {', '.join(sorted(known))}"
+        )
+    return selected
+
+
+def _warn_demo_mode() -> None:
+    """Watermark demo/mock runs on stderr (report schemas have no demo field)."""
+    err_console.print(
+        "[yellow]DEMO MODE: scanning mock/demo resources only — output is "
+        "watermarked demo data, NOT a real scan or compliance evidence.[/]"
+    )
+
+
 def _collect_target_resources(
     *,
     demo: bool,
@@ -99,6 +156,17 @@ def _collect_target_resources(
     ctx: ScanContext,
 ) -> tuple[list[CloudResource], list[CoverageGap]]:
     """Collect cloud, local, Kubernetes, or demo resources into a unified list."""
+    has_real_target = local or aws or gcp or k8s
+    if demo and has_real_target:
+        raise AISPMError(
+            "--demo cannot be combined with a real target (--local/--aws/--gcp/--k8s); "
+            "refusing to silently ignore --demo"
+        )
+    if not has_real_target and not demo:
+        raise AISPMError(
+            "No target specified: pass --local, --aws, --gcp, or --k8s to scan real "
+            "resources, or --demo explicitly for mock/demo data"
+        )
     resources: list[CloudResource] = []
     coverage_gaps: list[CoverageGap] = []
 
@@ -132,11 +200,8 @@ def _collect_target_resources(
         resources.extend(K8sCollector(kube_context=kube_context, cfg=settings).collect())
 
     if not (local or aws or gcp or k8s):
-        if not demo:
-            err_console.print(
-                "[yellow]No target specified (--local / --aws / --gcp / --k8s). "
-                "Running in --demo mode.[/]"
-            )
+        # Only reachable with --demo: the no-target/no-demo case raises above.
+        _warn_demo_mode()
         resources.extend(MockCollector().collect())
 
     return resources, coverage_gaps
@@ -174,6 +239,11 @@ def scan(
     baseline: Path | None = typer.Option(
         None, "--baseline", "-b", help="Baseline JSON file of accepted finding fingerprints"
     ),
+    suppressions: Path | None = typer.Option(
+        None,
+        "--suppressions",
+        help="JSON list of suppression rules (rule_id, resource, reason, expires, owner)",
+    ),
     fmt: OutputFormat = typer.Option(OutputFormat.console, "--format", "-f", help="Output format"),
     sbom: SbomFormat | None = typer.Option(
         None, "--sbom", help="Emit AI Bill of Materials (cyclonedx or spdx)"
@@ -206,10 +276,16 @@ def scan(
     """Scan AI/ML workloads for security posture and threat misconfigurations."""
     configure_logging(verbose=verbose, quiet=quiet, json_logs=log_json)
     started_at = datetime.now(UTC)
-    _ = no_plugins  # Reserved for runtime plugin opt-out before dynamic discovery.
+    if no_plugins:
+        # Scan-level --no-plugins (the global callback handles the pre-command form).
+        registry.set_plugins_enabled(False)
 
     try:
-        selected_services = [s.strip() for s in services.split(",")] if services else None
+        selected_services = _parse_and_validate_services(services)
+        # Fail fast on missing/malformed explicit baseline/suppressions files,
+        # before any collection work is done. Loader errors are AISPMError.
+        baseline_fps = load_baseline_fingerprints(baseline)
+        suppression_rules = load_suppressions(suppressions)
         region_list = [r.strip() for r in regions.split(",") if r.strip()]
         ctx = ScanContext(
             regions=region_list,
@@ -241,8 +317,9 @@ def scan(
         if correlate:
             raw_findings.extend(evaluate_attack_paths(resources))
         t_eval = time.perf_counter() - t1
-        baseline_fps = load_baseline_fingerprints(baseline)
-        findings = apply_suppressions(raw_findings, [], baseline_fingerprints=baseline_fps)
+        findings = apply_suppressions(
+            raw_findings, suppression_rules, baseline_fingerprints=baseline_fps
+        )
         phase_timings = {
             "collect_seconds": round(t_collect, 4),
             "evaluate_seconds": round(t_eval, 4),
@@ -311,6 +388,9 @@ def scan(
 def doctor(
     profile: str | None = typer.Option(None, "--profile", help="AWS CLI named profile"),
     region: str = typer.Option("us-east-1", "--region", help="AWS region to probe"),
+    skip_aws: bool = typer.Option(
+        False, "--skip-aws", help="Skip the AWS credential probe and exit 0 without AWS"
+    ),
 ) -> None:
     """Check Python environment, AWS credentials, and read-only collector readiness."""
     configure_logging()
@@ -330,6 +410,10 @@ def doctor(
         f" • Optional GCP extra: {'[green]installed[/]' if gcp_ready else '[yellow]not installed (siftsec[gcp])[/]'}"
     )
 
+    if skip_aws:
+        out_console.print(" • AWS Identity: [dim]skipped (--skip-aws)[/]")
+        return
+
     try:
         session = boto3.Session(profile_name=profile) if profile else boto3.Session()
         factory = AwsClientFactory(session, settings)
@@ -339,7 +423,11 @@ def doctor(
         )
     except AISPMError as exc:
         out_console.print(f" • AWS Identity: [yellow]Not configured ({exc})[/]")
-        return
+        err_console.print(
+            "[red]error:[/] AWS is not configured; doctor exits nonzero "
+            "(pass --skip-aws to skip the AWS probe)"
+        )
+        raise typer.Exit(code=1) from exc
 
     probes = [
         ("s3", "list_buckets", {}),
@@ -526,13 +614,32 @@ def report_compliance(
         "-f",
         help="Framework mapping: owasp-llm, mitre-atlas, or nist-ai-rmf",
     ),
-    demo: bool = typer.Option(True, "--demo/--no-demo", help="Evaluate against demo resources"),
+    demo: bool = typer.Option(
+        False,
+        "--demo/--no-demo",
+        help="Evaluate against explicit demo/mock resources (watermarked, not real evidence)",
+    ),
+    local: bool = typer.Option(False, "--local", "-l", help="Evaluate against local scan"),
+    aws: bool = typer.Option(False, "--aws", help="Evaluate against live AWS environment"),
+    gcp: bool = typer.Option(False, "--gcp", help="Evaluate against Google Cloud"),
+    gcp_project: str | None = typer.Option(None, "--gcp-project", help="GCP project ID for --gcp"),
+    k8s: bool = typer.Option(False, "--k8s", help="Evaluate against Kubernetes GPU cluster"),
+    kube_context: str | None = typer.Option(
+        None, "--kube-context", help="Kubernetes context name for --k8s"
+    ),
+    path: list[Path] = typer.Option(
+        [Path(".")], "--path", "-p", help="Local path(s) to scan when --local is enabled"
+    ),
+    regions: str = typer.Option("us-east-1", "--regions", "-r", help="AWS regions or 'all'"),
+    profile: str | None = typer.Option(None, "--profile", help="AWS CLI named profile"),
 ) -> None:
-    """Export compliance control evidence summary (evidence support, not certification)."""
+    """Export compliance control evidence summary (evidence support, not certification).
+
+    Requires a real target (``--local``/``--aws``/``--gcp``/``--k8s``) or an
+    explicit ``--demo``; mock data is never silently presented as compliance.
+    """
     configure_logging()
-    _ = demo
-    resources = MockCollector().collect()
-    findings = ScanRunner(collector=_PreCollectedCollector(resources), context=ScanContext()).run()
+    # Validate the framework BEFORE any scanning/collection work.
     attr_map = {
         "owasp-llm": "owasp_llm",
         "mitre-atlas": "mitre_atlas",
@@ -542,6 +649,49 @@ def report_compliance(
     if not attr_name:
         err_console.print(f"[red]Unsupported framework:[/] {framework}")
         raise typer.Exit(code=2)
+
+    has_real_target = local or aws or gcp or k8s
+    try:
+        if demo and has_real_target:
+            raise AISPMError(
+                "--demo cannot be combined with a real target "
+                "(--local/--aws/--gcp/--k8s); refusing to silently ignore --demo"
+            )
+        if has_real_target:
+            ctx = ScanContext(
+                regions=[r.strip() for r in regions.split(",") if r.strip()],
+                profile=profile,
+                gcp_project=gcp_project,
+            )
+            resources, _gaps = _collect_target_resources(
+                demo=False,
+                local=local,
+                aws=aws,
+                gcp=gcp,
+                k8s=k8s,
+                path=path,
+                include_hf_cache=False,
+                gcp_project=gcp_project,
+                kube_context=kube_context,
+                profile=profile,
+                ctx=ctx,
+            )
+            findings = ScanRunner(collector=_PreCollectedCollector(resources), context=ctx).run()
+        elif demo:
+            _warn_demo_mode()
+            resources = MockCollector().collect()
+            findings = ScanRunner(
+                collector=_PreCollectedCollector(resources), context=ScanContext()
+            ).run()
+        else:
+            raise AISPMError(
+                "report-compliance requires a real target "
+                "(--local/--aws/--gcp/--k8s) or an explicit --demo; refusing to "
+                "scan mock data silently as compliance evidence"
+            )
+    except AISPMError as exc:
+        err_console.print(f"[red]error:[/] {exc}")
+        raise typer.Exit(code=exc.exit_code) from exc
 
     controls: dict[str, dict[str, int]] = {}
     for f in findings:
@@ -555,17 +705,18 @@ def report_compliance(
             else:
                 bucket["other"] += 1
 
-    out_console.print(
-        json.dumps(
-            {
-                "framework": framework.lower(),
-                "disclaimer": "Automated posture evidence support; not formal certification.",
-                "controls": dict(sorted(controls.items())),
-            },
-            indent=2,
-        ),
-        soft_wrap=True,
-    )
+    payload: dict[str, object] = {
+        "framework": framework.lower(),
+        "demo": demo and not has_real_target,
+        "disclaimer": "Automated posture evidence support; not formal certification.",
+        "controls": dict(sorted(controls.items())),
+    }
+    if demo and not has_real_target:
+        payload["warning"] = (
+            "DEMO/MOCK DATA ONLY: controls below were evaluated against mock "
+            "resources and are not real compliance evidence."
+        )
+    out_console.print(json.dumps(payload, indent=2), soft_wrap=True)
 
 
 @app.command("plugins")

@@ -184,3 +184,56 @@ def test_sarif_and_json_adapters_cover_prowler_trivy_skill_and_mcpvuln() -> None
     assert len(m_findings) == 1
     assert m_findings[0].asset_kind == "mcp_server"
     assert m_findings[0].component_hash == "deadbeef"
+
+
+def test_sarif_evidence_extracts_cwe_severity_and_fingerprints() -> None:
+    sarif = {
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "Trivy",
+                        "rules": [
+                            {
+                                "id": "CVE-2025-0001",
+                                "properties": {
+                                    "tags": ["security", "external/cwe/cwe-502"],
+                                    "security-severity": "9.8",
+                                },
+                            }
+                        ],
+                    }
+                },
+                "results": [
+                    {
+                        "ruleId": "CVE-2025-0001",
+                        "ruleIndex": 0,
+                        "level": "error",
+                        "message": {"text": "Unsafe deserialization"},
+                        "locations": [
+                            {"physicalLocation": {"artifactLocation": {"uri": "app.py"}}}
+                        ],
+                        "partialFingerprints": {"primaryLocationLineHash": "line-hash-1"},
+                        "fingerprints": {"other": "fp-456"},
+                    }
+                ],
+            }
+        ],
+    }
+    findings = ingest_sarif_bytes(json.dumps(sarif).encode("utf-8"))
+    assert len(findings) == 1
+    evidence = findings[0].evidence
+    assert evidence["cwe"] == "CWE-502"
+    assert evidence["security_severity"] == "9.8"
+    assert evidence["partial_fingerprint"] == "line-hash-1"
+    assert evidence["fingerprint"] == "fp-456"
+
+
+def test_sarif_non_list_results_raises() -> None:
+    sarif = {
+        "version": "2.1.0",
+        "runs": [{"tool": {"driver": {"name": "Trivy"}}, "results": "not-a-list"}],
+    }
+    with pytest.raises(ValueError, match="results"):
+        ingest_sarif_bytes(json.dumps(sarif).encode("utf-8"))

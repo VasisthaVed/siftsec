@@ -5,6 +5,7 @@ from pathlib import Path
 
 from siftsec.engine.models import Severity
 from siftsec.ingest import NormalizedFinding, index_findings, ingest_sarif_bytes
+from siftsec.ingest.dedup import _py_index_findings
 
 _FIXTURE_DIR = Path(__file__).resolve().parents[1] / "fixtures" / "ingest"
 
@@ -63,3 +64,32 @@ def test_three_tools_one_server() -> None:
     assert len(merged) == 1
     assert merged[0].sources == ["modelaudit", "trivy", "agent-bom"]
     assert merged[0].severity == Severity.CRITICAL
+
+
+def test_python_fallback_matches_native_dedup_order_on_ties() -> None:
+    def make(
+        location: str, source_tool: str = "scanner-a", severity: Severity = Severity.HIGH
+    ) -> NormalizedFinding:
+        return NormalizedFinding(
+            source_tool=source_tool,
+            rule_id="RULE-1",
+            severity=severity,
+            asset_id="asset-1",
+            asset_kind="mcp_server",
+            component_hash="same-hash",
+            location=location,
+            message="same message",
+            sources=[source_tool],
+        )
+
+    # Same severity/rule/asset; only the merge key (via location) and tool differ.
+    findings = [
+        make("z.json"),
+        make("a.json"),
+        make("m.json"),
+        make("a.json", source_tool="scanner-b", severity=Severity.CRITICAL),
+        make("z.json", source_tool="scanner-b", severity=Severity.LOW),
+    ]
+    python_out = [f.model_dump(by_alias=True) for f in _py_index_findings(findings)]
+    native_out = [f.model_dump(by_alias=True) for f in index_findings(findings)]
+    assert python_out == native_out

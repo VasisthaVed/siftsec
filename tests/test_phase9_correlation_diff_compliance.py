@@ -150,8 +150,14 @@ def test_scan_diff_and_compliance_cli(tmp_path: Path) -> None:
     res_diff = runner.invoke(app, ["diff", str(old_file), str(new_file), "--fail-on-new"])
     assert res_diff.exit_code == 1
 
-    res_comp = runner.invoke(app, ["report-compliance", "--framework", "owasp-llm"])
-    assert res_comp.exit_code == 0
-    comp_data = json.loads(res_comp.output)
+    # Mock data must be requested explicitly; no target and no --demo is an error.
+    res_no_target = runner.invoke(app, ["report-compliance", "--framework", "owasp-llm"])
+    assert res_no_target.exit_code == 2
+
+    res_comp = runner.invoke(app, ["report-compliance", "--framework", "owasp-llm", "--demo"])
+    assert res_comp.exit_code == 0, res_comp.output
+    comp_data = json.loads(res_comp.stdout)
     assert comp_data["framework"] == "owasp-llm"
+    assert comp_data["demo"] is True
+    assert "warning" in comp_data
     assert len(comp_data["controls"]) > 0

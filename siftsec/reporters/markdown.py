@@ -1,9 +1,21 @@
 # SPDX-License-Identifier: Apache-2.0
 """GitHub-Flavored Markdown PR reporter with untrusted-string escaping (Phase 4.5)."""
 
+import re
+
 from siftsec.engine.models import ScanSummary, Status
 
 _MAX_MARKDOWN_CHARS = 60_000
+
+
+def _code_fence(text: str) -> str:
+    """Return a backtick fence longer than any backtick run in *text*.
+
+    Prevents untrusted remediation text containing ``` from closing the
+    fenced block early and injecting arbitrary Markdown/HTML after it.
+    """
+    longest = max((len(m.group(0)) for m in re.finditer(r"`+", text)), default=0)
+    return "`" * max(3, longest + 1)
 
 
 def escape_md(text: str) -> str:
@@ -51,13 +63,14 @@ class MarkdownReporter:
             sorted_failed = sorted(failed, key=lambda f: f.severity.rank, reverse=True)
             for f in sorted_failed:
                 lines.append(
-                    f"| **{f.severity}** | `{f.rule_id}` | `{escape_md(f.resource_id)}` | {escape_md(f.message)} |"
+                    f"| **{f.severity}** | `{escape_md(f.rule_id)}` | `{escape_md(f.resource_id)}` | {escape_md(f.message)} |"
                 )
             lines.append("")
             lines.append("<details><summary>Remediation Guidance</summary>\n")
             for f in sorted_failed:
-                lines.append(f"### `{f.rule_id}` — `{escape_md(f.resource_id)}`")
-                lines.append(f"```text\n{f.remediation}\n```\n")
+                lines.append(f"### `{escape_md(f.rule_id)}` — `{escape_md(f.resource_id)}`")
+                fence = _code_fence(f.remediation)
+                lines.append(f"{fence}text\n{f.remediation}\n{fence}\n")
             lines.append("</details>")
         else:
             lines.append("✅ No failed AI security posture checks.")

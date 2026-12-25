@@ -19,11 +19,28 @@ pub fn score_witnesses(sg: &SecurityGraph, witnesses: Vec<Witness>) -> Reachabil
         };
     }
 
-    // Prefer a write-capable witness if multiple exist at minimum/comparable depth;
-    // witnesses are already deterministically sorted by (hops, start_idx, end_idx).
+    // Semantics (matching the Python fallback): the SHORTEST path wins.
+    // Write-vs-read discrimination is applied only among witnesses tied at
+    // the minimum hop count: prefer a write-capable one there, otherwise the
+    // first witness in deterministic (hops, start_idx, end_idx) order.
+    // `via_write_permission`, `severity`, `hops`, and the explanation all
+    // describe the chosen (shortest) path only.
     let chosen = witnesses
         .iter()
-        .find(|w| w.via_write_permission)
+        .min_by(|a, b| {
+            let a_hops = a.path.len().saturating_sub(1);
+            let b_hops = b.path.len().saturating_sub(1);
+            let a_start = a.path.first().map(|n| n.index()).unwrap_or(0);
+            let b_start = b.path.first().map(|n| n.index()).unwrap_or(0);
+            let a_end = a.path.last().map(|n| n.index()).unwrap_or(0);
+            let b_end = b.path.last().map(|n| n.index()).unwrap_or(0);
+            a_hops
+                .cmp(&b_hops)
+                .then_with(|| b.via_write_permission.cmp(&a.via_write_permission))
+                .then_with(|| a_start.cmp(&b_start))
+                .then_with(|| a_end.cmp(&b_end))
+                .then_with(|| a.path.cmp(&b.path))
+        })
         .unwrap_or(&witnesses[0]);
 
     let witness_path: Vec<String> = chosen
@@ -147,5 +164,126 @@ mod tests {
         assert!(res_r.reachable);
         assert!(!res_r.via_write_permission);
         assert_eq!(res_r.severity, "LOW");
+    }
+
+    fn node(id: &str, kind: NodeKind, sensitive: bool, boundary: bool) -> Node {
+        Node {
+            id: id.into(),
+            kind,
+            sensitive,
+            boundary,
+            display_name: id.into(),
+        }
+    }
+
+    fn edge(source: &str, target: &str, kind: EdgeKind, action: &str) -> Edge {
+        Edge {
+            source: source.into(),
+            target: target.into(),
+            kind,
+            confidence: 1.0,
+            provenance: "test".into(),
+            actions: if action.is_empty() {
+                vec![]
+            } else {
+                vec![action.into()]
+            },
+        }
+    }
+
+    #[test]
+    fn shortest_readonly_path_beats_longer_write_path() {
+        // Short read-only path (2 hops) to one sensitive store vs a longer
+        // write path (3 hops) to another: shortest wins, so severity/hops/
+        // via_write describe the read-only path.
+        let payload = GraphPayload {
+            schema: 1,
+            max_hops: 8,
+            nodes: vec![
+                node("nb-1", NodeKind::Boundary, false, true),
+                node("role-read", NodeKind::Identity, false, false),
+                node("s3-short", NodeKind::DataStore, true, false),
+                node("mid-1", NodeKind::Identity, false, false),
+                node("role-write", NodeKind::Identity, false, false),
+                node("s3-long", NodeKind::DataStore, true, false),
+            ],
+            edges: vec![
+                edge("nb-1", "role-read", EdgeKind::UsesRole, ""),
+                edge(
+                    "role-read",
+                    "s3-short",
+                    EdgeKind::ReadsBucket,
+                    "s3:GetObject",
+                ),
+                edge("nb-1", "mid-1", EdgeKind::UsesRole, ""),
+                edge("mid-1", "role-write", EdgeKind::UsesRole, ""),
+                edge("role-write", "s3-long", EdgeKind::ReadsBucket, "s3:*"),
+            ],
+        };
+        let (sg, hops) = SecurityGraph::build(payload).unwrap();
+        let res = score_witnesses(&sg, crate::graph::reach::find_shortest_witnesses(&sg, hops));
+        assert!(res.reachable);
+        assert_eq!(res.hops, 2);
+        assert!(!res.via_write_permission);
+        assert_eq!(res.severity, "LOW");
+        assert_eq!(res.witness_path, vec!["nb-1", "role-read", "s3-short"]);
+        assert!(res.explanation.contains("read-only"));
+    }
+
+    #[test]
+    fn equal_length_write_path_preferred_among_shortest() {
+        // Two 2-hop paths: write discrimination applies within the tie.
+        let payload = GraphPayload {
+            schema: 1,
+            max_hops: 8,
+            nodes: vec![
+                node("nb-1", NodeKind::Boundary, false, true),
+                node("role-read", NodeKind::Identity, false, false),
+                node("s3-read", NodeKind::DataStore, true, false),
+                node("role-write", NodeKind::Identity, false, false),
+                node("s3-write", NodeKind::DataStore, true, false),
+            ],
+            edges: vec![
+                edge("nb-1", "role-read", EdgeKind::UsesRole, ""),
+                edge(
+                    "role-read",
+                    "s3-read",
+                    EdgeKind::ReadsBucket,
+                    "s3:GetObject",
+                ),
+                edge("nb-1", "role-write", EdgeKind::UsesRole, ""),
+                edge(
+                    "role-write",
+                    "s3-write",
+                    EdgeKind::ReadsBucket,
+                    "s3:PutObject",
+                ),
+            ],
+        };
+        let (sg, hops) = SecurityGraph::build(payload).unwrap();
+        let res = score_witnesses(&sg, crate::graph::reach::find_shortest_witnesses(&sg, hops));
+        assert!(res.reachable);
+        assert_eq!(res.hops, 2);
+        assert!(res.via_write_permission);
+        assert_eq!(res.severity, "CRITICAL");
+        assert_eq!(res.witness_path, vec!["nb-1", "role-write", "s3-write"]);
+    }
+
+    #[test]
+    fn boundary_node_that_is_sensitive_data_store_is_reachable() {
+        let payload = GraphPayload {
+            schema: 1,
+            max_hops: 8,
+            nodes: vec![node("s3-public", NodeKind::DataStore, true, true)],
+            edges: vec![],
+        };
+        let (sg, hops) = SecurityGraph::build(payload).unwrap();
+        let res = score_witnesses(&sg, crate::graph::reach::find_shortest_witnesses(&sg, hops));
+        assert!(res.reachable);
+        assert!(res.reaches_sensitive);
+        assert_eq!(res.hops, 0);
+        assert_eq!(res.witness_path, vec!["s3-public"]);
+        assert!(!res.via_write_permission);
+        assert_eq!(res.severity, "LOW");
     }
 }

@@ -10,10 +10,11 @@
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org/)
 
 > **v0.1 — in development. Formerly `tensorguard` (see
-> [MIGRATION.md](MIGRATION.md)).** Ingest (10.1), dedup (10.2), and reachability
-> graph (10.3) are shipped and tested. Prioritization, SARIF output, and the
-> public benchmark land before v1.0. This README states what works today and
-> what does not.
+> [MIGRATION.md](MIGRATION.md)).** Ingest (10.1), dedup (10.2), reachability
+> graph (10.3), and the P0-P4 prioritization library (10.4) are shipped and
+> tested. CLI exposure of prioritization, SARIF output, and the public
+> benchmark land before v1.0. This README states what works today and what
+> does not.
 
 ---
 

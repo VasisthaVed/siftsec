@@ -74,6 +74,11 @@ pub fn find_shortest_witnesses(sg: &SecurityGraph, max_hops: usize) -> Vec<Witne
         queue.push_back(start);
 
         let mut targets_found: Vec<NodeIndex<u32>> = Vec::new();
+        // A boundary node that IS itself a sensitive data_store is reachable
+        // in 0 hops; BFS only discovers targets as neighbours, so seed it.
+        if sg.graph[start].kind == NodeKind::DataStore && sg.graph[start].sensitive {
+            targets_found.push(start);
+        }
 
         while let Some(u) = queue.pop_front() {
             let d = dist[&(u.index() as u32)];

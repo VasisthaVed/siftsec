@@ -27,6 +27,24 @@ class Severity(StrEnum):
             "INFORMATIONAL": 0,
         }[self.value]
 
+    # StrEnum inherits str's lexicographic rich comparisons, so every ordering
+    # operator must be overridden explicitly (``total_ordering`` does not
+    # replace operators inherited from a base class).
+    def __lt__(self, other: object) -> bool:
+        if not isinstance(other, Severity):
+            return NotImplemented
+        return self.rank < other.rank
+
+    def __le__(self, other: object) -> bool:
+        if not isinstance(other, Severity):
+            return NotImplemented
+        return self.rank <= other.rank
+
+    def __gt__(self, other: object) -> bool:
+        if not isinstance(other, Severity):
+            return NotImplemented
+        return self.rank > other.rank
+
     def __ge__(self, other: object) -> bool:
         if not isinstance(other, Severity):
             return NotImplemented
@@ -104,6 +122,10 @@ class Finding(BaseModel):
     owasp_llm: list[str] = Field(default_factory=list)
     nist_ai_rmf: list[str] = Field(default_factory=list)
     region: str = "global"
+    # Scope discriminator (e.g. offending module.callable) folded into the
+    # fingerprint so distinct hits on one resource do not collide. Excluded
+    # from serialization: the fingerprint already captures it.
+    scope: str = Field(default="", exclude=True)
     fingerprint: str = ""
     suppressed: bool = False
     suppression_reason: str | None = None
@@ -119,7 +141,7 @@ class Finding(BaseModel):
             object.__setattr__(
                 self,
                 "fingerprint",
-                compute_fingerprint(self.rule_id, self.resource_arn),
+                compute_fingerprint(self.rule_id, self.resource_arn, self.scope),
             )
         if not self.resource_name:
             object.__setattr__(self, "resource_name", self.resource_id)

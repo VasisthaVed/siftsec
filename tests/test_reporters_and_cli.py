@@ -110,10 +110,24 @@ def test_cli_doctor_version_and_formats() -> None:
     assert res_ver.exit_code == 0
     assert "siftsec" in res_ver.output
 
-    res_doc = runner.invoke(app, ["doctor"])
+    res_doc = runner.invoke(app, ["doctor", "--skip-aws"])
     assert res_doc.exit_code == 0
     assert "Siftsec Doctor" in res_doc.output
 
     res_json = runner.invoke(app, ["scan", "--demo", "--format", "json", "--fail-on", "CRITICAL"])
     assert res_json.exit_code == 1
     assert '"schema_version": "1.0"' in res_json.output
+
+
+def test_cli_doctor_exits_nonzero_when_aws_unconfigured(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from siftsec.errors import CredentialsError
+
+    def _no_credentials(_factory: object) -> None:
+        raise CredentialsError("no usable AWS credentials")
+
+    monkeypatch.setattr("siftsec.cli.resolve_identity", _no_credentials)
+    res = runner.invoke(app, ["doctor"])
+    assert res.exit_code == 1
+    assert "--skip-aws" in res.output

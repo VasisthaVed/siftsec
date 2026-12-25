@@ -21,7 +21,9 @@ def posture_score(
     numerator = sum(weights.get(f.severity, 1) for f in evaluated if f.status is Status.PASSED)
     denominator = sum(weights.get(f.severity, 1) for f in evaluated)
     if denominator == 0:
-        return 100
+        # All evaluated findings carry zero weight (e.g. INFORMATIONAL-only):
+        # no weighted evidence either way, so no score rather than a free 100.
+        return None
     return round(100 * numerator / denominator)
 
 

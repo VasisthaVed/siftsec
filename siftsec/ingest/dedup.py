@@ -27,14 +27,22 @@ except ImportError:
     _HAS_NATIVE_DEDUP = False
 
 
+def compute_merge_key(finding: NormalizedFinding) -> str:
+    """Deterministic merge key ``sha256(component_hash|rule_or_cwe|location)``.
+
+    Matches Rust ``dedup.rs::compute_merge_key`` and is reused as the
+    per-finding fingerprint by the prioritizer.
+    """
+    comp = finding.component_hash or finding.asset_id
+    rule_or_cwe = finding.evidence.get("cwe") or finding.rule_id
+    raw = f"{comp}|{rule_or_cwe}|{finding.location}".encode()
+    return hashlib.sha256(raw).hexdigest()
+
+
 def _py_index_findings(findings: list[NormalizedFinding]) -> list[NormalizedFinding]:
     buckets: dict[str, list[NormalizedFinding]] = {}
     for f in findings:
-        comp = f.component_hash or f.asset_id
-        rule_or_cwe = f.evidence.get("cwe") or f.rule_id
-        raw = f"{comp}|{rule_or_cwe}|{f.location}".encode()
-        key = hashlib.sha256(raw).hexdigest()
-        buckets.setdefault(key, []).append(f)
+        buckets.setdefault(compute_merge_key(f), []).append(f)
 
     merged: list[NormalizedFinding] = []
     for group in buckets.values():
@@ -65,11 +73,22 @@ def _py_index_findings(findings: list[NormalizedFinding]) -> list[NormalizedFind
             )
         )
 
+    # Exact port of Rust ``FindingIndex::into_merged``: (severity DESC,
+    # rule_id, asset_id, merge_key, location, component_hash, asset_kind,
+    # source_tool, message). The merge key is unique per bucket, so ties are
+    # fully broken without relying on dict iteration order.
     merged.sort(
         key=lambda f: (
             -_SEVERITY_RANK.get(f.severity.value, 0),
             f.rule_id,
             f.asset_id,
+            compute_merge_key(f),
+            f.location,
+            f.component_hash is not None,
+            f.component_hash or "",
+            f.asset_kind,
+            f.source_tool,
+            f.message,
         )
     )
     return merged

@@ -1,0 +1,266 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Hardening tests for v0.1: severity ordering, suppressions, demo gates, escaping."""
+
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pytest
+from typer.testing import CliRunner
+
+from siftsec.cli import app
+from siftsec.config import settings
+from siftsec.engine.models import Finding, ScanSummary, Severity, Status
+from siftsec.engine.scoring import exit_code, posture_score
+from siftsec.engine.suppressions import load_baseline_fingerprints, load_suppressions
+from siftsec.errors import AISPMError
+from siftsec.reporters.markdown import MarkdownReporter
+
+runner = CliRunner()
+
+
+def _finding(
+    severity: Severity = Severity.HIGH,
+    *,
+    status: Status = Status.FAILED,
+    rule_id: str = "SIFTSEC-TEST-001",
+    scope: str = "",
+    remediation: str = "Fix it",
+) -> Finding:
+    return Finding(
+        rule_id=rule_id,
+        rule_title="Test finding",
+        service="s3",
+        resource_arn="arn:aws:s3:::test-bucket",
+        resource_id="test-bucket",
+        status=status,
+        severity=severity,
+        message="test message",
+        remediation=remediation,
+        scope=scope,
+    )
+
+
+def test_severity_ordering_all_operators_use_rank() -> None:
+    ordered = [
+        Severity.INFORMATIONAL,
+        Severity.LOW,
+        Severity.MEDIUM,
+        Severity.HIGH,
+        Severity.CRITICAL,
+    ]
+    for i, a in enumerate(ordered):
+        for j, b in enumerate(ordered):
+            assert (a < b) is (i < j)
+            assert (a <= b) is (i <= j)
+            assert (a > b) is (i > j)
+            assert (a >= b) is (i >= j)
+
+
+def test_exit_code_threshold_uses_severity_rank() -> None:
+    blocking = {Severity.CRITICAL, Severity.HIGH}
+    for severity in Severity:
+        expected = 1 if severity in blocking else 0
+        assert exit_code([_finding(severity)], Severity.HIGH) == expected
+
+
+def test_posture_score_none_without_weighted_evidence() -> None:
+    assert posture_score([], settings.severity_weights) is None
+    zero_weights = dict.fromkeys(Severity, 0)
+    informational = _finding(Severity.INFORMATIONAL)
+    assert posture_score([informational], zero_weights) is None
+
+
+def test_fingerprint_includes_scope_but_scope_is_not_serialized() -> None:
+    a = _finding(scope="module.call_a")
+    b = _finding(scope="module.call_b")
+    assert a.fingerprint != b.fingerprint
+    assert _finding(scope="module.call_a").fingerprint == a.fingerprint
+    assert "scope" not in a.model_dump()
+
+
+def test_load_baseline_fingerprints_valid_and_error_paths(tmp_path: Path) -> None:
+    assert load_baseline_fingerprints(None) == set()
+
+    dict_file = tmp_path / "baseline-dict.json"
+    dict_file.write_text(json.dumps({"fingerprints": ["fp-1", "fp-2"]}), encoding="utf-8")
+    assert load_baseline_fingerprints(dict_file) == {"fp-1", "fp-2"}
+
+    list_file = tmp_path / "baseline-list.json"
+    list_file.write_text(json.dumps(["fp-3"]), encoding="utf-8")
+    assert load_baseline_fingerprints(list_file) == {"fp-3"}
+
+    with pytest.raises(AISPMError, match="not found"):
+        load_baseline_fingerprints(tmp_path / "missing.json")
+
+    malformed = tmp_path / "malformed.json"
+    malformed.write_text("{not json", encoding="utf-8")
+    with pytest.raises(AISPMError, match="Malformed baseline JSON"):
+        load_baseline_fingerprints(malformed)
+
+    wrong_shape = tmp_path / "wrong-shape.json"
+    wrong_shape.write_text(json.dumps({"fingerprints": "fp-1"}), encoding="utf-8")
+    with pytest.raises(AISPMError, match="Malformed baseline"):
+        load_baseline_fingerprints(wrong_shape)
+
+    non_strings = tmp_path / "non-strings.json"
+    non_strings.write_text(json.dumps({"fingerprints": ["fp-1", 2]}), encoding="utf-8")
+    with pytest.raises(AISPMError, match="must be strings"):
+        load_baseline_fingerprints(non_strings)
+
+
+def test_load_suppressions_valid_and_error_paths(tmp_path: Path) -> None:
+    assert load_suppressions(None) == []
+
+    rule = {
+        "rule_id": "SIFTSEC-S3-001",
+        "resource": "*",
+        "reason": "accepted risk",
+        "expires": "2999-12-31",
+        "owner": "secops",
+    }
+    list_file = tmp_path / "suppressions-list.json"
+    list_file.write_text(json.dumps([rule]), encoding="utf-8")
+    loaded = load_suppressions(list_file)
+    assert len(loaded) == 1
+    assert loaded[0].owner == "secops"
+
+    dict_file = tmp_path / "suppressions-dict.json"
+    dict_file.write_text(json.dumps({"suppressions": [rule]}), encoding="utf-8")
+    assert len(load_suppressions(dict_file)) == 1
+
+    with pytest.raises(AISPMError, match="not found"):
+        load_suppressions(tmp_path / "missing.json")
+
+    malformed = tmp_path / "malformed.json"
+    malformed.write_text("[", encoding="utf-8")
+    with pytest.raises(AISPMError, match="Malformed suppressions JSON"):
+        load_suppressions(malformed)
+
+    wrong_shape = tmp_path / "wrong-shape.json"
+    wrong_shape.write_text(json.dumps({"suppressions": {}}), encoding="utf-8")
+    with pytest.raises(AISPMError, match="Malformed suppressions"):
+        load_suppressions(wrong_shape)
+
+    missing_expiry = tmp_path / "missing-expiry.json"
+    missing_expiry.write_text(
+        json.dumps([{k: v for k, v in rule.items() if k != "expires"}]),
+        encoding="utf-8",
+    )
+    with pytest.raises(AISPMError, match="Invalid suppression rule #0"):
+        load_suppressions(missing_expiry)
+
+
+def test_scan_requires_target_or_explicit_demo(tmp_path: Path) -> None:
+    assert runner.invoke(app, ["scan"]).exit_code == 2
+    assert runner.invoke(app, ["scan", "--demo", "--services", "no-such-service"]).exit_code == 2
+    assert (
+        runner.invoke(
+            app, ["scan", "--demo", "--baseline", str(tmp_path / "missing.json")]
+        ).exit_code
+        == 2
+    )
+    assert (
+        runner.invoke(
+            app, ["scan", "--demo", "--suppressions", str(tmp_path / "missing.json")]
+        ).exit_code
+        == 2
+    )
+    assert (
+        runner.invoke(
+            app, ["scan", "--demo", "--local", "--path", str(tmp_path), "--format", "json"]
+        ).exit_code
+        == 2
+    )
+
+
+def test_scan_applies_suppressions_file(tmp_path: Path) -> None:
+    suppressions = tmp_path / "suppressions.json"
+    suppressions.write_text(
+        json.dumps(
+            [
+                {
+                    "rule_id": "SIFTSEC-S3-001",
+                    "resource": "*",
+                    "reason": "accepted risk",
+                    "expires": "2999-12-31",
+                    "owner": "secops",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    res = runner.invoke(
+        app,
+        ["scan", "--demo", "--format", "json", "--suppressions", str(suppressions)],
+    )
+    assert res.exit_code in (0, 1), res.output
+    findings = json.loads(res.stdout)["findings"]
+    suppressed = [f for f in findings if f["rule_id"] == "SIFTSEC-S3-001"]
+    assert suppressed
+    assert all(f["suppressed"] is True for f in suppressed)
+    assert "owner=secops" in suppressed[0]["suppression_reason"]
+
+
+def test_registry_disables_entry_point_plugins(monkeypatch: pytest.MonkeyPatch) -> None:
+    import importlib
+
+    from siftsec.rules.base import BaseRule
+    from siftsec.rules.registry import registry
+
+    registry_module = importlib.import_module("siftsec.rules.registry")
+
+    class _PluginRule(BaseRule):
+        rule_id = "SIFTSEC-TEST-PLUGIN-001"
+        title = "Test plugin"
+        description = "Plugin used by the registry gating test"
+        severity = Severity.LOW
+        service = "test-plugin"
+
+        def evaluate(self, resource: object) -> Finding:
+            raise NotImplementedError
+
+    class _FakeEntryPoint:
+        def load(self) -> BaseRule:
+            return _PluginRule()
+
+    monkeypatch.setattr(
+        registry_module,
+        "entry_points",
+        lambda group="siftsec.rules": [_FakeEntryPoint()],
+    )
+    monkeypatch.delenv("SIFTSEC_NO_PLUGINS", raising=False)
+
+    try:
+        registry.disable_plugins()
+        registry.ensure_entry_points_discovered()
+        assert registry.get_rule("SIFTSEC-TEST-PLUGIN-001") is None
+
+        registry.enable_plugins()
+        assert registry.get_rule("SIFTSEC-TEST-PLUGIN-001") is not None
+
+        monkeypatch.setenv("SIFTSEC_NO_PLUGINS", "1")
+        registry.disable_plugins()
+        registry.enable_plugins()
+        registry.ensure_entry_points_discovered()
+        assert registry.get_rule("SIFTSEC-TEST-PLUGIN-001") is None
+    finally:
+        registry.disable_plugins()
+        registry.enable_plugins()
+
+
+def test_markdown_fence_outgrows_embedded_backticks() -> None:
+    hostile = _finding(
+        remediation="Run this:\n```bash\nrm -rf /\n```\nthen ```` more",
+    )
+    summary = ScanSummary(
+        total_resources=1,
+        ai_resources=1,
+        findings=[hostile],
+        posture_score=0,
+        started_at=datetime.now(UTC),
+        finished_at=datetime.now(UTC),
+        tool_version="0.1.0",
+    )
+    md = MarkdownReporter().export(summary)
+    assert "`````text" in md

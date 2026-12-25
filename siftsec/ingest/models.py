@@ -17,6 +17,15 @@ EdgeKind = Literal[
     "skill_uses_agent",
     "model_handoff",
 ]
+AssetKind = Literal[
+    "model",
+    "mcp_server",
+    "skill",
+    "cloud_resource",
+    "container",
+    "code",
+    "unknown",
+]
 
 
 class NormalizedFinding(BaseModel):
@@ -29,15 +38,7 @@ class NormalizedFinding(BaseModel):
     rule_id: str
     severity: Severity
     asset_id: str
-    asset_kind: Literal[
-        "model",
-        "mcp_server",
-        "skill",
-        "cloud_resource",
-        "container",
-        "code",
-        "unknown",
-    ] = "unknown"
+    asset_kind: AssetKind = "unknown"
     component_hash: str | None = None
     location: str = ""
     message: str

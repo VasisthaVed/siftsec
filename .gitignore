@@ -44,6 +44,9 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
+# Local agent plan/research docs (kept locally, excluded from Git)
+docs/agent-plan-2026-12-17/
+
 # Local AI assistant rules (kept locally, excluded from Git)
 AGENTS.md
 GEMINI.md
