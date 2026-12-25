@@ -30,7 +30,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        include:
+          - os: ubuntu-latest
+            target: ""
+          # GitHub's arm64 macOS pool (macos-latest) is capacity constrained and
+          # frequently cancels jobs before a runner is assigned. Build a
+          # universal2 wheel (x86_64 + arm64) on the Intel pool instead.
+          - os: macos-15-intel
+            target: universal2-apple-darwin
+          - os: windows-latest
+            target: ""
     steps:
       - uses: actions/checkout@v7
 
@@ -38,6 +47,10 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: "1.88"
+
+      - name: Add macOS universal2 Rust targets
+        if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
 
       - name: Cache Cargo registry
         uses: actions/cache@v6
@@ -52,6 +65,7 @@ jobs:
         uses: PyO3/maturin-action@v1
         with:
           command: build
+          target: ${{ matrix.target }}
           args: >-
             --release
             --strip
