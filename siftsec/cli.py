@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-import hashlib
 import importlib.util
 import json
+import os
 import sys
 import time
 from datetime import UTC, datetime
@@ -561,24 +561,24 @@ def mcp_lock(
             if not p.exists():
                 raise AISPMError(f"Target path does not exist: {p}")
         resources = LocalMcpCollector(paths=path).collect()
+        lock_dir = output.parent.resolve()
+        configs: dict[str, dict[str, str]] = {}
         locked_servers: list[dict[str, str]] = []
         for res in sorted(resources, key=lambda r: r.arn):
-            canonical = json.dumps(
-                {
-                    "server_name": res.name,
-                    "command": res.metadata.get("command"),
-                    "args": res.metadata.get("args", []),
-                    "env_keys": sorted(str(k) for k in res.metadata.get("env_keys", [])),
-                    "url": res.metadata.get("url"),
-                },
-                sort_keys=True,
-                separators=(",", ":"),
-            )
-            digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+            digest = res.metadata.get("definition_sha256")
+            config_path = res.metadata.get("config_path")
+            if not isinstance(digest, str) or not isinstance(config_path, str):
+                continue
+            try:
+                key = Path(os.path.relpath(Path(config_path), lock_dir)).as_posix()
+            except ValueError:
+                key = Path(config_path).as_posix()
+            configs.setdefault(key, {})[res.name] = digest
             locked_servers.append(
                 {
                     "resource_id": res.arn,
                     "server_name": res.name,
+                    "config": key,
                     "sha256": digest,
                 }
             )
@@ -586,6 +586,7 @@ def mcp_lock(
             {
                 "version": 1,
                 "generated_at": datetime.now(UTC).isoformat(),
+                "configs": {k: dict(sorted(v.items())) for k, v in sorted(configs.items())},
                 "servers": locked_servers,
             },
             indent=2,

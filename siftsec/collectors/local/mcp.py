@@ -4,6 +4,7 @@
 import base64
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any, Literal
@@ -160,15 +161,46 @@ class LocalMcpCollector(BaseCollector):
                 configs.append(resolved)
         return configs
 
-    def _load_lockfile(self, config_dir: Path) -> dict[str, dict[str, str]]:
-        lock_path = self.lockfile_path or (config_dir / ".siftsec-lock.json")
-        if not lock_path.is_file():
+    def _resolve_lockfile(self, config_dir: Path) -> Path | None:
+        """Locate the lockfile: explicit path, workspace root, then config dir."""
+        if self.lockfile_path is not None:
+            return self.lockfile_path if self.lockfile_path.is_file() else None
+        bases: list[Path] = []
+        for root in self.workspace_roots:
+            try:
+                resolved = root.resolve()
+            except OSError:
+                continue
+            bases.append(resolved if resolved.is_dir() else resolved.parent)
+        bases.append(config_dir)
+        for base in bases:
+            candidate = base / ".siftsec-lock.json"
+            if candidate.is_file():
+                return candidate
+        return None
+
+    def _load_lockfile(self, lock_path: Path | None) -> dict[str, dict[str, str]]:
+        """Parse canonical ``{"configs": {key: {server: sha256}}}`` or legacy flat maps."""
+        if lock_path is None or not lock_path.is_file():
             return {}
         try:
             data = json.loads(lock_path.read_text(encoding="utf-8"))
-            return data if isinstance(data, dict) else {}
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             return {}
+        if not isinstance(data, dict):
+            return {}
+        nested = data.get("configs")
+        raw: Any = nested if isinstance(nested, dict) else data
+        parsed: dict[str, dict[str, str]] = {}
+        for key, servers in raw.items():
+            if not isinstance(key, str) or not isinstance(servers, dict):
+                continue
+            cleaned = {
+                str(server): digest for server, digest in servers.items() if isinstance(digest, str)
+            }
+            if cleaned:
+                parsed[key] = cleaned
+        return parsed
 
     def _audit_config(self, cfg_path: Path) -> list[CloudResource]:
         resources: list[CloudResource] = []
@@ -211,8 +243,21 @@ class LocalMcpCollector(BaseCollector):
         if not isinstance(servers_obj, dict):
             return resources
 
-        lock_data = self._load_lockfile(cfg_path.parent)
-        lock_for_cfg = lock_data.get(str(cfg_path), lock_data.get(cfg_path.name, {}))
+        lock_path = self._resolve_lockfile(cfg_path.parent)
+        lock_data = self._load_lockfile(lock_path)
+        lock_for_cfg: dict[str, str] = {}
+        if lock_data:
+            candidates = [str(cfg_path), cfg_path.name]
+            if lock_path is not None:
+                try:
+                    rel_key = Path(os.path.relpath(cfg_path, lock_path.parent)).as_posix()
+                    candidates.insert(0, rel_key)
+                except ValueError:
+                    pass
+            for candidate in candidates:
+                if candidate in lock_data:
+                    lock_for_cfg = lock_data[candidate]
+                    break
 
         for server_name, server_def in servers_obj.items():
             if not isinstance(server_def, dict):

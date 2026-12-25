@@ -239,7 +239,7 @@ class McpManifestDriftRule(BaseRule):
             return self.failed(
                 resource,
                 f"MCP server '{attrs.server_name}' definition SHA-256 drifted from lockfile.",
-                remediation="Inspect config diff and re-approve with `siftsec mcp lock` if intentional.",
+                remediation="Inspect config diff and re-approve with `siftsec mcp-lock` if intentional.",
                 evidence={"sha256": attrs.definition_sha256[:12]},
             )
         return self.passed(

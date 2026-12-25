@@ -128,6 +128,7 @@ class AwsOrchestrator:
             if role_arns:
                 iam_col = IAMCollector(self.factory, self.cfg, identity)
                 resources.extend(iam_col.collect_roles(role_arns))
+                gaps.extend(iam_col.coverage_gaps)
 
         resources.sort(key=lambda r: (r.service, r.region, r.arn))
         return CollectionResult(resources=resources, coverage_gaps=gaps, incomplete=incomplete)

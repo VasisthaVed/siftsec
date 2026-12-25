@@ -2,12 +2,34 @@
 """Two-phase AWS IAM collector inspecting only roles referenced by AI resources (Phase 2.9)."""
 
 import json
+import logging
 from collections.abc import Iterable
 from typing import Any, ClassVar, Literal
+from urllib.parse import unquote
 
 from siftsec.collectors.aws.base import AWSBaseCollector, ResourceGoneError
 from siftsec.engine.attrs import IamRoleAttrs, PolicyStatement
 from siftsec.engine.models import CloudProvider, CloudResource
+
+log = logging.getLogger("siftsec.collectors.aws.iam")
+
+
+def _decode_policy_doc(doc: Any) -> dict[str, Any]:
+    """Return a policy document as a dict (boto3 dict, JSON string, or URL-encoded JSON)."""
+    if isinstance(doc, dict):
+        return doc
+    if not isinstance(doc, str):
+        return {}
+    text = doc.strip()
+    if not text:
+        return {}
+    if not text.startswith("{"):
+        text = unquote(text)
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError:
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
 
 
 def _as_str_list(val: Any) -> list[str]:
@@ -92,7 +114,7 @@ class IAMCollector(AWSBaseCollector):
                     continue
 
                 role_obj = role_resp["Role"]
-                trust_doc = role_obj.get("AssumeRolePolicyDocument") or {}
+                trust_doc = _decode_policy_doc(role_obj.get("AssumeRolePolicyDocument"))
                 trust_principals, trust_has_cond = self._parse_trust(trust_doc)
                 boundary = (role_obj.get("PermissionsBoundary") or {}).get("PermissionsBoundaryArn")
 
@@ -118,9 +140,7 @@ class IAMCollector(AWSBaseCollector):
                         PolicyName=p_name,
                     )
                     if isinstance(inline_resp, dict):
-                        doc = inline_resp.get("PolicyDocument") or {}
-                        if isinstance(doc, str):
-                            doc = json.loads(doc)
+                        doc = _decode_policy_doc(inline_resp.get("PolicyDocument"))
                         statements.extend(_parse_statements(doc))
 
                 has_wildcard = any(
@@ -159,6 +179,25 @@ class IAMCollector(AWSBaseCollector):
                 )
             except ResourceGoneError:
                 continue
+            except Exception as exc:  # noqa: BLE001 - one malformed role must not abort the scan
+                log.warning("IAM role %s could not be fully inspected: %s", role_name, exc)
+                gaps.setdefault("role", type(exc).__name__)
+                out.append(
+                    CloudResource(
+                        arn=arn,
+                        id=role_name,
+                        name=role_name,
+                        service="iam",
+                        kind="iam_role",
+                        provider=CloudProvider.AWS,
+                        region="global",
+                        account_id=self.identity.account_id,
+                        gaps=gaps,
+                        is_ai_workload=True,
+                        ai_reason="attached to AI resource",
+                        metadata=IamRoleAttrs().model_dump(),
+                    )
+                )
         return out
 
     def _fetch_managed_policy(
@@ -179,9 +218,7 @@ class IAMCollector(AWSBaseCollector):
         )
         if not isinstance(ver_resp, dict):
             return []
-        doc = ver_resp["PolicyVersion"].get("Document") or {}
-        if isinstance(doc, str):
-            doc = json.loads(doc)
+        doc = _decode_policy_doc(ver_resp["PolicyVersion"].get("Document"))
         parsed = _parse_statements(doc)
         self._policy_cache[policy_arn] = parsed
         return parsed

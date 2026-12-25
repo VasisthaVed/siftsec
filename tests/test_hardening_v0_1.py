@@ -321,6 +321,66 @@ def test_real_local_scan_is_not_marked_demo(tmp_path: Path) -> None:
     assert "properties" not in sarif["runs"][0]
 
 
+def test_mcp_lock_roundtrip_detects_drift(tmp_path: Path) -> None:
+    from siftsec.collectors.local.mcp import LocalMcpCollector
+
+    cfg = tmp_path / ".mcp.json"
+    cfg.write_text(
+        json.dumps({"mcpServers": {"srv": {"command": "npx", "args": ["-y", "pkg@1.2.3"]}}}),
+        encoding="utf-8",
+    )
+    lock_file = tmp_path / ".siftsec-lock.json"
+    res = runner.invoke(app, ["mcp-lock", "--path", str(tmp_path), "--output", str(lock_file)])
+    assert res.exit_code == 0, res.output
+    lock_data = json.loads(lock_file.read_text(encoding="utf-8"))
+    assert ".mcp.json" in lock_data["configs"]
+    assert len(lock_data["servers"]) == 1
+    assert len(lock_data["servers"][0]["sha256"]) == 64
+
+    resources = LocalMcpCollector(paths=[tmp_path]).collect()
+    assert len(resources) == 1
+    assert resources[0].metadata["lock_state"] == "match"
+
+    scan_ok = runner.invoke(app, ["scan", "--local", "--path", str(tmp_path), "--format", "json"])
+    findings_ok = json.loads(scan_ok.stdout)["findings"]
+    drift_ok = [f for f in findings_ok if f["rule_id"] == "SIFTSEC-MCP-005"]
+    assert drift_ok and all(f["status"] == "PASSED" for f in drift_ok)
+
+    # Tampering with the server definition must be detected as drift end-to-end.
+    cfg.write_text(
+        json.dumps({"mcpServers": {"srv": {"command": "npx", "args": ["-y", "pkg@9.9.9"]}}}),
+        encoding="utf-8",
+    )
+    scan_drifted = runner.invoke(
+        app, ["scan", "--local", "--path", str(tmp_path), "--format", "json"]
+    )
+    findings_drifted = json.loads(scan_drifted.stdout)["findings"]
+    drift_failed = [
+        f for f in findings_drifted if f["rule_id"] == "SIFTSEC-MCP-005" and f["status"] == "FAILED"
+    ]
+    assert len(drift_failed) == 1
+
+
+def test_iam_policy_doc_decoding_is_defensive() -> None:
+    from urllib.parse import quote
+
+    from siftsec.collectors.aws.iam import _decode_policy_doc, _parse_statements
+
+    doc = {
+        "Version": "2012-10-17",
+        "Statement": [{"Effect": "Allow", "Action": ["s3:*"], "Resource": "*"}],
+    }
+    encoded = quote(json.dumps(doc))
+    assert _decode_policy_doc(encoded) == doc
+    assert _decode_policy_doc(json.dumps(doc)) == doc
+    assert _decode_policy_doc(doc) == doc
+    statements = _parse_statements(_decode_policy_doc(encoded))
+    assert statements[0].actions == ["s3:*"]
+    assert _decode_policy_doc(None) == {}
+    assert _decode_policy_doc("not json") == {}
+    assert _decode_policy_doc("[1, 2]") == {}
+
+
 def test_machine_output_is_not_parsed_as_rich_markup() -> None:
     from siftsec.cli import _print_machine_output, out_console
 
