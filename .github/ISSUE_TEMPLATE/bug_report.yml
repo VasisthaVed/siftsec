@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a defect in the CLI, ingest, action, or native extension
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please redact secrets, tokens, and private paths before pasting any output.
+        For security vulnerabilities, use [SECURITY.md](../SECURITY.md) instead of a public issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Actual behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal commands, SARIF file, or fixture to reproduce.
+      render: bash
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install siftsec?
+      options:
+        - GitHub Action
+        - pip install from git
+        - Built wheel (source)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: siftsec version or commit
+      placeholder: output of `siftsec version` or commit SHA
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: OS, Python version, Rust version (if building from source)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Command output, traceback, or exit code (redact secrets).
+      render: text

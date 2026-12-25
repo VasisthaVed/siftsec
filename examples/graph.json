@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "max_hops": 8,
+  "nodes": [
+    { "id": "ci://pull-request", "kind": "boundary", "boundary": true, "display_name": "CI pull request runner" },
+    { "id": "redacted/evil_test.pkl%20%28pos%2026%29", "kind": "model", "display_name": "Pickle model from ModelAudit fixture" },
+    { "id": "redacted/evil_test.pkl", "kind": "model", "display_name": "Pickle model from ModelAudit fixture" },
+    { "id": "s3://prod-model-weights", "kind": "data_store", "sensitive": true, "display_name": "Sensitive production weights store" }
+  ],
+  "edges": [
+    { "source": "ci://pull-request", "target": "redacted/evil_test.pkl%20%28pos%2026%29", "kind": "model_handoff", "provenance": "example" },
+    { "source": "redacted/evil_test.pkl%20%28pos%2026%29", "target": "redacted/evil_test.pkl", "kind": "model_handoff", "provenance": "example" },
+    { "source": "redacted/evil_test.pkl", "target": "s3://prod-model-weights", "kind": "reads_bucket", "actions": ["s3:PutObject"], "provenance": "example" }
+  ]
+}
