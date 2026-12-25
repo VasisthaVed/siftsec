@@ -1,0 +1,103 @@
+name: Siftsec
+description: Run a siftsec local scan or merge/deduplicate/prioritize SARIF findings with siftsec ingest
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  command:
+    description: "siftsec command to run: scan or ingest"
+    required: false
+    default: scan
+  path:
+    description: "Local path to scan (scan mode)"
+    required: false
+    default: "."
+  sarif:
+    description: "Whitespace-separated SARIF 2.1.0 files (ingest mode)"
+    required: false
+    default: ""
+  json:
+    description: "Whitespace-separated native JSON files, optionally TOOL=PATH (ingest mode)"
+    required: false
+    default: ""
+  graph:
+    description: "GraphPayload JSON (schema=1) for reachability and P0-P4 prioritization (ingest mode)"
+    required: false
+    default: ""
+  format:
+    description: "Output format (scan: console|json|sarif|markdown; ingest: sarif|json)"
+    required: false
+    default: "sarif"
+  output:
+    description: "Output file path"
+    required: false
+    default: "siftsec-results.sarif"
+  fail-on:
+    description: "scan: severity threshold (CRITICAL, HIGH, ...); ingest: priority threshold (P0..P4)"
+    required: false
+    default: ""
+  siftsec-spec:
+    description: "pip requirement for siftsec (defaults to this repo's main branch; use '.' to install the checked-out source)"
+    required: false
+    default: "git+https://github.com/VasisthaVed/siftsec.git@main"
+  python-version:
+    description: "Python version to use (siftsec requires >=3.12)"
+    required: false
+    default: "3.12"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install siftsec
+      shell: bash
+      run: python -m pip install --quiet "${{ inputs.siftsec-spec }}"
+
+    - name: Run siftsec
+      shell: bash
+      env:
+        SIFTSEC_COMMAND: ${{ inputs.command }}
+        SIFTSEC_PATH: ${{ inputs.path }}
+        SIFTSEC_SARIF: ${{ inputs.sarif }}
+        SIFTSEC_JSON: ${{ inputs.json }}
+        SIFTSEC_GRAPH: ${{ inputs.graph }}
+        SIFTSEC_FORMAT: ${{ inputs.format }}
+        SIFTSEC_OUTPUT: ${{ inputs.output }}
+        SIFTSEC_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -euo pipefail
+        if [ "$SIFTSEC_COMMAND" = "scan" ]; then
+          args=(scan --local --path "$SIFTSEC_PATH" --format "$SIFTSEC_FORMAT" --output "$SIFTSEC_OUTPUT")
+          if [ -n "$SIFTSEC_FAIL_ON" ]; then
+            args+=(--fail-on "$SIFTSEC_FAIL_ON")
+          fi
+        elif [ "$SIFTSEC_COMMAND" = "ingest" ]; then
+          args=(ingest --format "$SIFTSEC_FORMAT" --out "$SIFTSEC_OUTPUT" --force)
+          if [ -n "$SIFTSEC_SARIF" ]; then
+            read -r -a sarif_files <<< "$SIFTSEC_SARIF"
+            for f in "${sarif_files[@]}"; do
+              args+=(--sarif "$f")
+            done
+          fi
+          if [ -n "$SIFTSEC_JSON" ]; then
+            read -r -a json_files <<< "$SIFTSEC_JSON"
+            for f in "${json_files[@]}"; do
+              args+=(--json "$f")
+            done
+          fi
+          if [ -n "$SIFTSEC_GRAPH" ]; then
+            args+=(--graph "$SIFTSEC_GRAPH")
+          fi
+          if [ -n "$SIFTSEC_FAIL_ON" ]; then
+            args+=(--fail-on "$SIFTSEC_FAIL_ON")
+          fi
+        else
+          echo "Unsupported command: $SIFTSEC_COMMAND (expected scan or ingest)" >&2
+          exit 2
+        fi
+        siftsec "${args[@]}"

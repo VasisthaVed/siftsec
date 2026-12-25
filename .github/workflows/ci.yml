@@ -64,3 +64,52 @@ jobs:
 
       - name: Run full pytest suite (including Rust parity)
         run: uv run pytest --cov=siftsec --cov-report=term-missing -v
+
+  action-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run Siftsec action (ingest mode)
+        uses: ./
+        with:
+          command: ingest
+          sarif: tests/fixtures/ingest/modelaudit.sarif tests/fixtures/ingest/trivy.sarif tests/fixtures/ingest/agent-bom.sarif
+          format: sarif
+          output: action-ingest.sarif
+          siftsec-spec: .
+
+      - name: Verify ingest action output
+        run: |
+          python - <<'PY'
+          import json
+          doc = json.load(open("action-ingest.sarif", encoding="utf-8"))
+          results = doc["runs"][0]["results"]
+          assert len(results) == 24, len(results)
+          merged = [r for r in results if len(r["properties"]["sources"]) > 1]
+          assert len(merged) == 5, len(merged)
+          print("ingest action ok:", len(results), "results,", len(merged), "cross-tool merged")
+          PY
+
+      - name: Prepare clean sample directory
+        run: mkdir -p action-scan-sample
+
+      - name: Run Siftsec action (scan mode)
+        uses: ./
+        with:
+          command: scan
+          path: action-scan-sample
+          format: json
+          output: action-scan.json
+          siftsec-spec: .
+
+      - name: Verify scan action output
+        run: |
+          python - <<'PY'
+          import json
+          doc = json.load(open("action-scan.json", encoding="utf-8"))
+          assert doc["demo"] is False, doc["demo"]
+          assert doc["total_resources"] == 0, doc["total_resources"]
+          print("scan action ok:", doc["total_resources"], "resources, demo=", doc["demo"])
+          PY

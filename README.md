@@ -72,8 +72,37 @@ siftsec ingest \
 > `siftsec reach` command ships in v0.2.
 
 Requires Python 3.12+. Prebuilt wheels for linux-x86_64, linux-aarch64,
-macos-arm64, macos-x86_64, windows-x64 (`abi3-py312` — one wheel per platform
+macos-arm64, macos-x86_64, windows-x64 (`abi3-py312` - one wheel per platform
 covers Python 3.12+).
+
+### GitHub Action
+
+```yaml
+- uses: actions/checkout@v7
+
+# Merge, deduplicate and gate third-party scanner SARIF
+- uses: VasisthaVed/siftsec@main
+  with:
+    command: ingest
+    sarif: modelaudit.sarif trivy.sarif agent-bom.sarif
+    format: sarif
+    output: siftsec-results.sarif
+    fail-on: P1
+
+# Or run a local AI-workload scan (no cloud credentials)
+- uses: VasisthaVed/siftsec@main
+  with:
+    command: scan
+    path: .
+    format: sarif
+    output: siftsec-scan.sarif
+    fail-on: HIGH
+```
+
+The action installs siftsec from this repository (override with `siftsec-spec`),
+runs `scan --local` or `ingest`, and writes the selected output artifact.
+Upload the SARIF with `github/codeql-action/upload-sarif` to surface findings
+in GitHub Code Scanning.
 
 ---
 

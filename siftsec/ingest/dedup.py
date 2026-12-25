@@ -27,6 +27,27 @@ except ImportError:
     _HAS_NATIVE_DEDUP = False
 
 
+_ADVISORY_ID_PREFIXES: tuple[str, ...] = (
+    "CVE-",
+    "GHSA-",
+    "PYSEC-",
+    "OSV-",
+    "RUSTSEC-",
+    "DSA-",
+    "USN-",
+    "GO-",
+    "SNYK-",
+    "BIT-",
+)
+
+
+def _rule_or_cwe(finding: NormalizedFinding) -> str:
+    """Advisory ids win over CWE so tools that attach CWE still merge on the CVE."""
+    if finding.rule_id.upper().startswith(_ADVISORY_ID_PREFIXES):
+        return finding.rule_id
+    return finding.evidence.get("cwe") or finding.rule_id
+
+
 def compute_merge_key(finding: NormalizedFinding) -> str:
     """Deterministic merge key ``sha256(component_hash|rule_or_cwe|location)``.
 
@@ -34,8 +55,7 @@ def compute_merge_key(finding: NormalizedFinding) -> str:
     per-finding fingerprint by the prioritizer.
     """
     comp = finding.component_hash or finding.asset_id
-    rule_or_cwe = finding.evidence.get("cwe") or finding.rule_id
-    raw = f"{comp}|{rule_or_cwe}|{finding.location}".encode()
+    raw = f"{comp}|{_rule_or_cwe(finding)}|{finding.location}".encode()
     return hashlib.sha256(raw).hexdigest()
 
 
