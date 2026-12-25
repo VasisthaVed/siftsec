@@ -47,20 +47,29 @@ reach.
 # Until the v0.1 alpha is on PyPI, install from source:
 pip install git+https://github.com/VasisthaVed/siftsec.git
 
-# Combine findings from three scanners
+# Combine findings from three scanners into one deduplicated SARIF
 siftsec ingest \
   --sarif modelaudit.sarif \
   --sarif trivy.sarif \
   --sarif agent-bom.sarif \
   --out merged.sarif
+
+# Add a reachability graph to rank P0-P4 and gate CI on P0/P1 findings
+siftsec ingest \
+  --sarif modelaudit.sarif \
+  --sarif trivy.sarif \
+  --graph graph.json \
+  --format json \
+  --fail-on P1 \
+  --out prioritized.json
 ```
 
 > **PyPI release:** `pip install siftsec` lands with v0.1.0a1.
 > Track [#1](https://github.com/VasisthaVed/siftsec/issues/1) for the
 > publish date.
 >
-> `siftsec reach` ships in v0.2 (Phase 10.4). The ingest layer is
-> available today.
+> `siftsec ingest --graph` exposes P0-P4 prioritization today. A standalone
+> `siftsec reach` command ships in v0.2.
 
 Requires Python 3.12+. Prebuilt wheels for linux-x86_64, linux-aarch64,
 macos-arm64, macos-x86_64, windows-x64 (`abi3-py312` — one wheel per platform

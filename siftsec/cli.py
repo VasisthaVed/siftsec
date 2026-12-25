@@ -18,6 +18,7 @@ from rich.console import Console
 # until after CLI parsing so --no-plugins can disable them)
 import siftsec.rules  # noqa: F401
 from siftsec import __version__
+from siftsec._core_loader import parse_json_bounded
 from siftsec.collectors.aws.client import AwsClientFactory, resolve_identity
 from siftsec.collectors.aws.orchestrator import AwsOrchestrator
 from siftsec.collectors.base import BaseCollector
@@ -39,6 +40,14 @@ from siftsec.engine.suppressions import (
     load_suppressions,
 )
 from siftsec.errors import AISPMError
+from siftsec.ingest import (
+    index_findings,
+    ingest_json_bytes,
+    ingest_sarif_bytes,
+    prioritize_findings,
+)
+from siftsec.ingest.models import GraphPayload, NormalizedFinding
+from siftsec.ingest.sarif_output import build_merged_sarif
 from siftsec.reporters.aibom import AIBOMReporter
 from siftsec.reporters.console import ConsoleReporter
 from siftsec.reporters.json_rep import JSONReporter
@@ -95,6 +104,11 @@ class OutputFormat(StrEnum):
 class SbomFormat(StrEnum):
     cyclonedx = "cyclonedx"
     spdx = "spdx"
+
+
+class IngestFormat(StrEnum):
+    sarif = "sarif"
+    json = "json"
 
 
 class _CompositeCollector(BaseCollector):
@@ -729,6 +743,133 @@ def report_compliance(
             "resources and are not real compliance evidence."
         )
     _print_machine_output(json.dumps(payload, indent=2))
+
+
+def _infer_json_tool(path: Path) -> str:
+    """Best-effort scanner name from a native JSON findings filename."""
+    stem = path.stem.lower()
+    for key in ("prowler", "modelaudit", "mcpvuln", "agent-bom", "agent_bom", "agent-audit"):
+        if key in stem:
+            return "agent-bom" if key == "agent_bom" else key
+    return "generic"
+
+
+def _parse_json_source(spec: str) -> tuple[str, Path]:
+    """Parse ``TOOL=PATH`` or ``PATH`` (tool inferred from filename) for --json."""
+    if "=" in spec:
+        tool, _, raw_path = spec.partition("=")
+        path = Path(raw_path.strip())
+        source_tool = tool.strip() or _infer_json_tool(path)
+    else:
+        path = Path(spec)
+        source_tool = _infer_json_tool(path)
+    if not path.is_file():
+        raise AISPMError(f"JSON file not found: {path}")
+    return source_tool, path
+
+
+@app.command("ingest")
+def ingest(
+    sarif_files: list[Path] = typer.Option(
+        [],
+        "--sarif",
+        help="SARIF 2.1.0 file to ingest (repeatable)",
+    ),
+    json_files: list[str] = typer.Option(
+        [],
+        "--json",
+        help="Native JSON findings file, optionally TOOL=PATH (repeatable)",
+    ),
+    graph: Path | None = typer.Option(
+        None,
+        "--graph",
+        help="GraphPayload JSON (schema=1) for reachability and P0-P4 prioritization",
+    ),
+    fmt: IngestFormat = typer.Option(
+        IngestFormat.sarif,
+        "--format",
+        "-f",
+        help="Output format: merged sarif or prioritized json",
+    ),
+    out: Path | None = typer.Option(
+        None,
+        "--out",
+        "-o",
+        help="Write the merged output to this file instead of stdout",
+    ),
+    fail_on: str | None = typer.Option(
+        None,
+        "--fail-on",
+        help="Exit 1 if any finding is at or above this priority (P0-P4)",
+    ),
+    force: bool = typer.Option(False, "--force", help="Overwrite an existing --out file"),
+) -> None:
+    """Merge SARIF files, deduplicate findings, and optionally rank them P0-P4."""
+    configure_logging()
+    try:
+        if not sarif_files and not json_files:
+            raise AISPMError("At least one --sarif or --json file is required")
+        for path in sarif_files:
+            if not path.is_file():
+                raise AISPMError(f"SARIF file not found: {path}")
+
+        threshold: str | None = None
+        if fail_on is not None:
+            threshold = fail_on.strip().upper()
+            if threshold not in ("P0", "P1", "P2", "P3", "P4"):
+                raise AISPMError("--fail-on must be one of P0, P1, P2, P3, P4")
+
+        graph_payload: GraphPayload | None = None
+        if graph is not None:
+            if not graph.is_file():
+                raise AISPMError(f"Graph file not found: {graph}")
+            parsed = parse_json_bounded(graph.read_bytes())
+            if not isinstance(parsed, dict):
+                raise AISPMError("Graph file must contain a JSON object (GraphPayload schema=1)")
+            graph_payload = GraphPayload.model_validate(parsed)
+
+        normalized: list[NormalizedFinding] = []
+        for path in sarif_files:
+            normalized.extend(ingest_sarif_bytes(path.read_bytes()))
+        for spec in json_files:
+            source_tool, json_path = _parse_json_source(spec)
+            normalized.extend(ingest_json_bytes(json_path.read_bytes(), source_tool=source_tool))
+        findings = index_findings(normalized)
+        records = prioritize_findings(findings, graph_payload=graph_payload)
+
+        if fmt is IngestFormat.json:
+            priority_counts = {"P0": 0, "P1": 0, "P2": 0, "P3": 0, "P4": 0}
+            for record in records:
+                priority_counts[record.priority] += 1
+            envelope: dict[str, object] = {
+                "schema": 1,
+                "input_files": len(sarif_files) + len(json_files),
+                "finding_count": len(records),
+                "priorities": priority_counts,
+                "findings": [r.model_dump(mode="json", by_alias=True) for r in records],
+            }
+            payload = json.dumps(envelope, indent=2)
+        else:
+            # Only annotate SARIF with priorities when a graph was actually given;
+            # otherwise every finding would be labelled P4 (reachability unknown).
+            payload = build_merged_sarif(findings, records if graph_payload is not None else None)
+
+        if out is not None:
+            atomic_write_secure(out, payload, force=force)
+            err_console.print(f"[green]Wrote {len(records)} findings to {out}[/]")
+        else:
+            _print_machine_output(payload)
+
+        if threshold is not None:
+            rank = {"P0": 0, "P1": 1, "P2": 2, "P3": 3, "P4": 4}
+            if any(rank[r.priority] <= rank[threshold] for r in records):
+                raise typer.Exit(code=1)
+    except AISPMError as exc:
+        err_console.print(f"[red]error:[/] {exc}")
+        raise typer.Exit(code=exc.exit_code) from exc
+    except (ValueError, OSError) as exc:
+        err_console.print(f"[red]error:[/] {exc}")
+        raise typer.Exit(code=2) from exc
 
 
 @app.command("plugins")
